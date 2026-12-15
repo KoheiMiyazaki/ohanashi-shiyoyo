@@ -1,0 +1,1135 @@
+{
+  "intro": [
+    {
+      "id": "intro_welcome",
+      "file": "intro/intro_welcome.mp3",
+      "ttsText": "こんにちは！ひなた先生と一緒に、楽しくお話しようね！",
+      "displayText": "こんにちは！ ひなた先生と いっしょに、たのしく おはなししようね！"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_animals_1",
+      "themeId": "animals",
+      "file": "questions/q_animals_1.mp3",
+      "ttsText": "この中で、一番好きな動物はなにかな？",
+      "displayText": "このなかで いちばん すきな どうぶつは なにかな？"
+    },
+    {
+      "id": "q_animals_2",
+      "themeId": "animals",
+      "file": "questions/q_animals_2.mp3",
+      "ttsText": "大きいお耳やお鼻が素敵だね！どれに会ってみたいかな？",
+      "displayText": "おおきい おみみや おはなが すてきだね！ どれに あってみたいかな？"
+    },
+    {
+      "id": "q_animals_3",
+      "themeId": "animals",
+      "file": "questions/q_animals_3.mp3",
+      "ttsText": "かわいいお目目がキラキラ！なでなでしてみたいのはどれかな？",
+      "displayText": "かわいい おめめが きらきら！ なでなで してみたいのは どれかな？"
+    },
+    {
+      "id": "q_animals_4",
+      "themeId": "animals",
+      "file": "questions/q_animals_4.mp3",
+      "ttsText": "ぴょんぴょんしたり、泳いだり！一緒にお散歩したいのはだれかな？",
+      "displayText": "ぴょんぴょん したり、およいだり！ いっしょに おさんぽしたいのは だれかな？"
+    },
+    {
+      "id": "q_animals_5",
+      "themeId": "animals",
+      "file": "questions/q_animals_5.mp3",
+      "ttsText": "今日、おともだちになってみたい動物さんを、教えてね！",
+      "displayText": "きょう おともだちに なってみたい どうぶつさんを おしえてね！"
+    },
+    {
+      "id": "q_vehicles_1",
+      "themeId": "vehicles",
+      "file": "questions/q_vehicles_1.mp3",
+      "ttsText": "ぶーぶー！乗ってみたい乗り物はどれかな？",
+      "displayText": "ぶーぶー！ のってみたい のりものは どれかな？"
+    },
+    {
+      "id": "q_vehicles_2",
+      "themeId": "vehicles",
+      "file": "questions/q_vehicles_2.mp3",
+      "ttsText": "がたんごとん、出発進行！どれに乗ってお出かけしようか？",
+      "displayText": "がたんごとん、しゅっぱつしんこう！ どれに のって おでかけしようか？"
+    },
+    {
+      "id": "q_vehicles_3",
+      "themeId": "vehicles",
+      "file": "questions/q_vehicles_3.mp3",
+      "ttsText": "街を守るかっこいい乗り物！どれが好きかな？",
+      "displayText": "まちを まもる かっこいい のりもの！ どれが すきかな？"
+    },
+    {
+      "id": "q_vehicles_4",
+      "themeId": "vehicles",
+      "file": "questions/q_vehicles_4.mp3",
+      "ttsText": "おおぞらや海をすいすい！どれに乗ってみたいかな？",
+      "displayText": "おおぞらや うみを すいすい！ どれに のってみたいかな？"
+    },
+    {
+      "id": "q_vehicles_5",
+      "themeId": "vehicles",
+      "file": "questions/q_vehicles_5.mp3",
+      "ttsText": "いろんな乗り物がいっぱい！一番かっこいいと思うのはどれかな？",
+      "displayText": "いろんな のりものが いっぱい！ いちばん かっこいいのは どれかな？"
+    },
+    {
+      "id": "q_fruits_1",
+      "themeId": "fruits",
+      "file": "questions/q_fruits_1.mp3",
+      "ttsText": "甘くておいしい果物！一番好きなのはどれかな？",
+      "displayText": "あまくて おいしい くだもの！ いちばん すきなのは どれかな？"
+    },
+    {
+      "id": "q_fruits_2",
+      "themeId": "fruits",
+      "file": "questions/q_fruits_2.mp3",
+      "ttsText": "ころころ丸くてジューシーだね！どれを食べてみたいかな？",
+      "displayText": "ころころ まるくて ジューシーだね！ どれを たべてみたいかな？"
+    },
+    {
+      "id": "q_fruits_3",
+      "themeId": "fruits",
+      "file": "questions/q_fruits_3.mp3",
+      "ttsText": "おやつにぴったりの果物、今日はどれにしようかな？",
+      "displayText": "おやつに ぴったりの くだもの、きょうは どれにしようかな？"
+    },
+    {
+      "id": "q_fruits_4",
+      "themeId": "fruits",
+      "file": "questions/q_fruits_4.mp3",
+      "ttsText": "どんな味がするのかな？一番気になる果物を選んでね！",
+      "displayText": "どんな あじが するのかな？ きになる くだものを えらんでね！"
+    },
+    {
+      "id": "q_fruits_5",
+      "themeId": "fruits",
+      "file": "questions/q_fruits_5.mp3",
+      "ttsText": "おいしそうな果物がいっぱい！半分こしたいのはどれかな？",
+      "displayText": "おいしそうな くだものが いっぱい！ はんぶんこ したいのは どれかな？"
+    },
+
+    {
+      "id": "q_foods_1",
+      "themeId": "foods",
+      "file": "questions/q_foods_1.mp3",
+      "ttsText": "あったかくておいしいごはん！どれが食べたいかな？",
+      "displayText": "あったかくて おいしい ごはん！ どれが たべたいかな？"
+    },
+    {
+      "id": "q_foods_2",
+      "themeId": "foods",
+      "file": "questions/q_foods_2.mp3",
+      "ttsText": "つるつる麺類もおいしいね！どれが好きかな？",
+      "displayText": "つるつる めんるいも おいしいね！ どれが すきかな？"
+    },
+    {
+      "id": "q_foods_3",
+      "themeId": "foods",
+      "file": "questions/q_foods_3.mp3",
+      "ttsText": "ふわふわパンやおかず！今日はどれにしようかな？",
+      "displayText": "ふわふわ パンや おかず！ きょうは どれにしようかな？"
+    },
+    {
+      "id": "q_foods_4",
+      "themeId": "foods",
+      "file": "questions/q_foods_4.mp3",
+      "ttsText": "甘くておいしいおやつタイム！どれを食べてみたいかな？",
+      "displayText": "あまくて おいしい おやつタイム！ どれを たべてみたいかな？"
+    },
+    {
+      "id": "q_foods_5",
+      "themeId": "foods",
+      "file": "questions/q_foods_5.mp3",
+      "ttsText": "サクサクふわふわお菓子もいっぱい！どれが一番好きかな？",
+      "displayText": "サクサク ふわふわ おかしも いっぱい！ どれが いちばん すきかな？"
+    },
+
+    {
+      "id": "q_colors_1",
+      "themeId": "colors",
+      "file": "questions/q_colors_1.mp3",
+      "ttsText": "きれいな色がいっぱい！一番好きな色はどれかな？",
+      "displayText": "きれいな いろが いっぱい！ いちばん すきな いろは どれかな？"
+    },
+    {
+      "id": "q_colors_2",
+      "themeId": "colors",
+      "file": "questions/q_colors_2.mp3",
+      "ttsText": "やさしくて明るい色だね！どれが気になるかな？",
+      "displayText": "やさしくて あかるい いろだね！ どれが きになるかな？"
+    },
+    {
+      "id": "q_colors_3",
+      "themeId": "colors",
+      "file": "questions/q_colors_3.mp3",
+      "ttsText": "お空やお花みたいな色！どれを選ぶかな？",
+      "displayText": "おそらや おはなみたいな いろ！ どれを えらぶかな？"
+    },
+    {
+      "id": "q_colors_4",
+      "themeId": "colors",
+      "file": "questions/q_colors_4.mp3",
+      "ttsText": "かっこいい色やあたたかい色！好きなのはどれかな？",
+      "displayText": "かっこいい いろや あたたかい いろ！ すきなのは どれかな？"
+    },
+    {
+      "id": "q_colors_5",
+      "themeId": "colors",
+      "file": "questions/q_colors_5.mp3",
+      "ttsText": "キラキラ夢みたいな色！どれでお絵かきしようかな？",
+      "displayText": "キラキラ ゆめみたいな いろ！ どれで おえかき しようかな？"
+    },
+
+    {
+      "id": "q_seasons_1",
+      "themeId": "seasons",
+      "file": "questions/q_seasons_1.mp3",
+      "ttsText": "春のお花がぽかぽか咲いたよ！どれが好きかな？",
+      "displayText": "はるの おはなが ぽかぽか さいたよ！ どれが すきかな？"
+    },
+    {
+      "id": "q_seasons_2",
+      "themeId": "seasons",
+      "file": "questions/q_seasons_2.mp3",
+      "ttsText": "夏は元気に遊ぼうね！どれが楽しみかな？",
+      "displayText": "なつは げんきに あそぼうね！ どれが たのしみかな？"
+    },
+    {
+      "id": "q_seasons_3",
+      "themeId": "seasons",
+      "file": "questions/q_seasons_3.mp3",
+      "ttsText": "秋はおいしいものや葉っぱがいっぱい！どれが好きかな？",
+      "displayText": "あきは おいしいものや はっぱが いっぱい！ どれが すきかな？"
+    },
+    {
+      "id": "q_seasons_4",
+      "themeId": "seasons",
+      "file": "questions/q_seasons_4.mp3",
+      "ttsText": "冬もわくわくいっぱいだね！どれがうれしいかな？",
+      "displayText": "ふゆも わくわく いっぱいだね！ どれが うれしいかな？"
+    },
+    {
+      "id": "q_seasons_5",
+      "themeId": "seasons",
+      "file": "questions/q_seasons_5.mp3",
+      "ttsText": "楽しい季節の行事！どれにわくわくするかな？",
+      "displayText": "たのしい きせつの ぎょうじ！ どれに わくわく するかな？"
+    },
+
+    {
+      "id": "q_insects_1",
+      "themeId": "insects",
+      "file": "questions/q_insects_1.mp3",
+      "ttsText": "お花のまわりを飛んでいるよ！どれを見たことがあるかな？",
+      "displayText": "おはなの まわりを とんでいるよ！ どれを みたことが あるかな？"
+    },
+    {
+      "id": "q_insects_2",
+      "themeId": "insects",
+      "file": "questions/q_insects_2.mp3",
+      "ttsText": "草原やお庭をてくてくぴょん！どれを探してみたいかな？",
+      "displayText": "くさはらや おにわを てくてく ぴょん！ どれを さがして みたいかな？"
+    },
+    {
+      "id": "q_insects_3",
+      "themeId": "insects",
+      "file": "questions/q_insects_3.mp3",
+      "ttsText": "かわいい虫さんや、キラキラ光る虫さん！どれが好きかな？",
+      "displayText": "かわいい むしさんや、キラキラ ひかる むしさん！ どれが すきかな？"
+    },
+    {
+      "id": "q_insects_4",
+      "themeId": "insects",
+      "file": "questions/q_insects_4.mp3",
+      "ttsText": "お空を飛んだり、きれいな声で鳴いたり！どれに会ってみたいかな？",
+      "displayText": "おそらを とんだり、きれいな こえで ないたり！ どれに あってみたいかな？"
+    },
+    {
+      "id": "q_insects_5",
+      "themeId": "insects",
+      "file": "questions/q_insects_5.mp3",
+      "ttsText": "いろんな虫さんとおともだち！一番気になるのはどれかな？",
+      "displayText": "いろんな むしさんと おともだち！ いちばん きになるのは どれかな？"
+    },
+
+    {
+      "id": "q_sea_1",
+      "themeId": "sea",
+      "file": "questions/q_sea_1.mp3",
+      "ttsText": "海の中をすいすい！どれに会ってみたいかな？",
+      "displayText": "うみの なかを すいすい！ どれに あってみたいかな？"
+    },
+    {
+      "id": "q_sea_2",
+      "themeId": "sea",
+      "file": "questions/q_sea_2.mp3",
+      "ttsText": "足やはさみがおもしろいよ！どれが好きかな？",
+      "displayText": "あしや はさみが おもしろいよ！ どれが すきかな？"
+    },
+    {
+      "id": "q_sea_3",
+      "themeId": "sea",
+      "file": "questions/q_sea_3.mp3",
+      "ttsText": "キラキラお魚いっぱい！一緒に泳ぎたいのはどれかな？",
+      "displayText": "キラキラ おさかな いっぱい！ いっしょに およぎたいのは どれかな？"
+    },
+    {
+      "id": "q_sea_4",
+      "themeId": "sea",
+      "file": "questions/q_sea_4.mp3",
+      "ttsText": "ぷかぷかゆらゆら、海のおともだち！どれが気になるかな？",
+      "displayText": "ぷかぷか ゆらゆら、うみの おともだち！ どれが きになるかな？"
+    },
+    {
+      "id": "q_sea_5",
+      "themeId": "sea",
+      "file": "questions/q_sea_5.mp3",
+      "ttsText": "海のお宝みつけたよ！どれを拾ってみたいかな？",
+      "displayText": "うみの おたから みつけたよ！ どれを ひろって みたいかな？"
+    },
+
+    {
+      "id": "q_instruments_1",
+      "themeId": "instruments",
+      "file": "questions/q_instruments_1.mp3",
+      "ttsText": "きれいな音が鳴るよ！どれを鳴らしてみたいかな？",
+      "displayText": "きれいな おとが なるよ！ どれを ならして みたいかな？"
+    },
+    {
+      "id": "q_instruments_2",
+      "themeId": "instruments",
+      "file": "questions/q_instruments_2.mp3",
+      "ttsText": "振ったりたたいたり楽しいな！どれを使ってみたいかな？",
+      "displayText": "ふったり たたいたり たのしいな！ どれを つかって みたいかな？"
+    },
+    {
+      "id": "q_instruments_3",
+      "themeId": "instruments",
+      "file": "questions/q_instruments_3.mp3",
+      "ttsText": "かっこいい音がたくさん！弾いたり吹いたりしたいのはどれかな？",
+      "displayText": "かっこいい おとが たくさん！ ひいたり ふいたり したいのは どれかな？"
+    },
+    {
+      "id": "q_instruments_4",
+      "themeId": "instruments",
+      "file": "questions/q_instruments_4.mp3",
+      "ttsText": "みんなでマーチをしよう！どれを持ってみたいかな？",
+      "displayText": "みんなで マーチを しよう！ どれを もってみたいかな？"
+    },
+    {
+      "id": "q_instruments_5",
+      "themeId": "instruments",
+      "file": "questions/q_instruments_5.mp3",
+      "ttsText": "歌って踊って楽しいね！一番好きなのはどれかな？",
+      "displayText": "うたって おどって たのしいね！ いちばん すきなのは どれかな？"
+    },
+
+    {
+      "id": "q_sports_1",
+      "themeId": "sports",
+      "file": "questions/q_sports_1.mp3",
+      "ttsText": "ボールをころころ、ぽーん！どれで遊んでみたいかな？",
+      "displayText": "ボールを ころころ、ぽーん！ どれで あそんでみたいかな？"
+    },
+    {
+      "id": "q_sports_2",
+      "themeId": "sports",
+      "file": "questions/q_sports_2.mp3",
+      "ttsText": "ぽーんと飛ばして楽しいね！どれをやってみたいかな？",
+      "displayText": "ぽーんと とばして たのしいね！ どれを やってみたいかな？"
+    },
+    {
+      "id": "q_sports_3",
+      "themeId": "sports",
+      "file": "questions/q_sports_3.mp3",
+      "ttsText": "体をいっぱい動かそう！どれが好きかな？",
+      "displayText": "からだを いっぱい うごかそう！ どれが すきかな？"
+    },
+    {
+      "id": "q_sports_4",
+      "themeId": "sports",
+      "file": "questions/q_sports_4.mp3",
+      "ttsText": "お外で元気にチャレンジ！どれに挑戦してみたいかな？",
+      "displayText": "おそとで げんきに チャレンジ！ どれに ちょうせんしてみたいかな？"
+    },
+    {
+      "id": "q_sports_5",
+      "themeId": "sports",
+      "file": "questions/q_sports_5.mp3",
+      "ttsText": "いっぱい遊んだらぴかぴかだね！どれがうれしいかな？",
+      "displayText": "いっぱい あそんだら ぴかぴかだね！ どれが うれしいかな？"
+    },
+
+    {
+      "id": "q_weather_1",
+      "themeId": "weather",
+      "file": "questions/q_weather_1.mp3",
+      "ttsText": "今日のお空はどんなお顔かな？どれが好きかな？",
+      "displayText": "きょうの おそらは どんな おかおかな？ どれが すきかな？"
+    },
+    {
+      "id": "q_weather_2",
+      "themeId": "weather",
+      "file": "questions/q_weather_2.mp3",
+      "ttsText": "お空にきれいなものが見えるよ！どれに会いたいかな？",
+      "displayText": "おそらに きれいな ものが みえるよ！ どれに あいたいかな？"
+    },
+    {
+      "id": "q_weather_3",
+      "themeId": "weather",
+      "file": "questions/q_weather_3.mp3",
+      "ttsText": "ふわふわ冷たいお空のおくりもの！どれが楽しいかな？",
+      "displayText": "ふわふわ つめたい おそらの おくりもの！ どれが たのしいかな？"
+    },
+    {
+      "id": "q_weather_4",
+      "themeId": "weather",
+      "file": "questions/q_weather_4.mp3",
+      "ttsText": "夜のお空もキラキラしているよ！どれが好きかな？",
+      "displayText": "よるの おそらも キラキラ しているよ！ どれが すきかな？"
+    },
+    {
+      "id": "q_weather_5",
+      "themeId": "weather",
+      "file": "questions/q_weather_5.mp3",
+      "ttsText": "朝から晩までいろんなお空！どれを見てみたいかな？",
+      "displayText": "あさから ばんまで いろんな おそら！ どれを みてみたいかな？"
+    },
+
+    {
+      "id": "q_playground_1",
+      "themeId": "playground",
+      "file": "questions/q_playground_1.mp3",
+      "ttsText": "公園に着いたよ！最初にどれで遊びたいかな？",
+      "displayText": "こうえんに ついたよ！ さいしょに どれで あそびたいかな？"
+    },
+    {
+      "id": "q_playground_2",
+      "themeId": "playground",
+      "file": "questions/q_playground_2.mp3",
+      "ttsText": "のぼったりゆれたり！どれに挑戦したいかな？",
+      "displayText": "のぼったり ゆれたり！ どれに ちょうせん したいかな？"
+    },
+    {
+      "id": "q_playground_3",
+      "themeId": "playground",
+      "file": "questions/q_playground_3.mp3",
+      "ttsText": "お外でのびのび遊ぼうね！どれが好きかな？",
+      "displayText": "おそとで のびのび あそぼうね！ どれが すきかな？"
+    },
+    {
+      "id": "q_playground_4",
+      "themeId": "playground",
+      "file": "questions/q_playground_4.mp3",
+      "ttsText": "乗って遊ぶのも楽しいね！どれに乗ってみたいかな？",
+      "displayText": "のって あそぶのも たのしいね！ どれに のってみたいかな？"
+    },
+    {
+      "id": "q_playground_5",
+      "themeId": "playground",
+      "file": "questions/q_playground_5.mp3",
+      "ttsText": "おともだちと一緒に遊ぼう！なにをして遊ぶかな？",
+      "displayText": "おともだちと いっしょに あそぼう！ なにを して あそぶかな？"
+    },
+
+    {
+      "id": "q_clothes_1",
+      "themeId": "clothes",
+      "file": "questions/q_clothes_1.mp3",
+      "ttsText": "お出かけの準備をしよう！今日はどれを着ようかな？",
+      "displayText": "おでかけの じゅんびを しよう！ きょうは どれを きようかな？"
+    },
+    {
+      "id": "q_clothes_2",
+      "themeId": "clothes",
+      "file": "questions/q_clothes_2.mp3",
+      "ttsText": "頭やお顔につけるおしゃれ！どれが好きかな？",
+      "displayText": "あたまや おかおに つける おしゃれ！ どれが すきかな？"
+    },
+    {
+      "id": "q_clothes_3",
+      "themeId": "clothes",
+      "file": "questions/q_clothes_3.mp3",
+      "ttsText": "足元もぴかぴかにしようね！どれを履きたいかな？",
+      "displayText": "あしもとも ぴかぴかに しようね！ どれを はきたいかな？"
+    },
+    {
+      "id": "q_clothes_4",
+      "themeId": "clothes",
+      "file": "questions/q_clothes_4.mp3",
+      "ttsText": "寒い日もぽかぽかあたたかいね！どれを着ようかな？",
+      "displayText": "さむい ひも ぽかぽか あたたかいね！ どれを きようかな？"
+    },
+    {
+      "id": "q_clothes_5",
+      "themeId": "clothes",
+      "file": "questions/q_clothes_5.mp3",
+      "ttsText": "おうちや特別な日のお洋服！好きなのはどれかな？",
+      "displayText": "おうちや とくべつな ひの おようふく！ すきなのは どれかな？"
+    },
+
+    {
+      "id": "q_family_1",
+      "themeId": "family",
+      "file": "questions/q_family_1.mp3",
+      "ttsText": "おうちの大好きなひと！一番にぎゅーしたいのはだれかな？",
+      "displayText": "おうちの だいすきな ひと！ いちばんに ぎゅー したいのは だれかな？"
+    },
+    {
+      "id": "q_family_2",
+      "themeId": "family",
+      "file": "questions/q_family_2.mp3",
+      "ttsText": "やさしくてにこにこ！一緒に遊びたいのはだれかな？",
+      "displayText": "やさしくて にこにこ！ いっしょに あそびたいのは だれかな？"
+    },
+    {
+      "id": "q_family_3",
+      "themeId": "family",
+      "file": "questions/q_family_3.mp3",
+      "ttsText": "みんなと元気いっぱい！だれと遊びたいかな？",
+      "displayText": "みんなと げんきいっぱい！ だれと あそびたいかな？"
+    },
+    {
+      "id": "q_family_4",
+      "themeId": "family",
+      "file": "questions/q_family_4.mp3",
+      "ttsText": "保育園やまちのやさしいひと！だれに会いたいかな？",
+      "displayText": "ほいくえんや まちの やさしい ひと！ だれに あいたいかな？"
+    },
+    {
+      "id": "q_family_5",
+      "themeId": "family",
+      "file": "questions/q_family_5.mp3",
+      "ttsText": "みんなでにこにこ大集合！どれが一番うれしいかな？",
+      "displayText": "みんなで にこにこ だいしゅうごう！ どれが いちばん うれしいかな？"
+    },
+
+    {
+      "id": "q_greetings_1",
+      "themeId": "greetings",
+      "file": "questions/q_greetings_1.mp3",
+      "ttsText": "朝起きたら元気に何て言うかな？選んでね！",
+      "displayText": "あさ おきたら げんきに なんて いうかな？ えらんでね！"
+    },
+    {
+      "id": "q_greetings_2",
+      "themeId": "greetings",
+      "file": "questions/q_greetings_2.mp3",
+      "ttsText": "やさしい気持ちを伝えよう！言ってみたいのはどれかな？",
+      "displayText": "やさしい きもちを つたえよう！ いってみたいのは どれかな？"
+    },
+    {
+      "id": "q_greetings_3",
+      "themeId": "greetings",
+      "file": "questions/q_greetings_3.mp3",
+      "ttsText": "ごはんの時間だよ！元気に何て言うかな？",
+      "displayText": "ごはんの じかんだよ！ げんきに なんて いうかな？"
+    },
+    {
+      "id": "q_greetings_4",
+      "themeId": "greetings",
+      "file": "questions/q_greetings_4.mp3",
+      "ttsText": "お出かけやおかえりのとき！何てごあいさつしようかな？",
+      "displayText": "おでかけや おかえりの とき！ なんて ごあいさつ しようかな？"
+    },
+    {
+      "id": "q_greetings_5",
+      "themeId": "greetings",
+      "file": "questions/q_greetings_5.mp3",
+      "ttsText": "また明日も遊ぼうね！どれを言ってみようかな？",
+      "displayText": "また あしたも あそぼうね！ どれを いってみようかな？"
+    }
+  ],
+  "words": [
+    { "id": "w_inu", "file": "words/w_inu.mp3", "ttsText": "いぬ、", "label": "いぬ" },
+    { "id": "w_neko", "file": "words/w_neko.mp3", "ttsText": "ねこ、", "label": "ねこ" },
+    { "id": "w_usagi", "file": "words/w_usagi.mp3", "ttsText": "うさぎ、", "label": "うさぎ" },
+    { "id": "w_zou", "file": "words/w_zou.mp3", "ttsText": "ぞう、", "label": "ぞう" },
+    { "id": "w_kirin", "file": "words/w_kirin.mp3", "ttsText": "きりん、", "label": "きりん" },
+    { "id": "w_panda", "file": "words/w_panda.mp3", "ttsText": "パンダ、", "label": "ぱんだ" },
+    { "id": "w_kuma", "file": "words/w_kuma.mp3", "ttsText": "くま、", "label": "くま" },
+    { "id": "w_koara", "file": "words/w_koara.mp3", "ttsText": "コアラ、", "label": "こあら" },
+    { "id": "w_raion", "file": "words/w_raion.mp3", "ttsText": "ライオン、", "label": "らいおん" },
+    { "id": "w_pengin", "file": "words/w_pengin.mp3", "ttsText": "ペンギン、", "label": "ぺんぎん" },
+    { "id": "w_kaeru", "file": "words/w_kaeru.mp3", "ttsText": "かえる、", "label": "かえる" },
+    { "id": "w_saru", "file": "words/w_saru.mp3", "ttsText": "おさる、", "label": "さる" },
+    { "id": "w_hitsuji", "file": "words/w_hitsuji.mp3", "ttsText": "ひつじ、", "label": "ひつじ" },
+    { "id": "w_hiyoko", "file": "words/w_hiyoko.mp3", "ttsText": "ひよこ、", "label": "ひよこ" },
+    { "id": "w_kame", "file": "words/w_kame.mp3", "ttsText": "亀、", "label": "かめ" },
+
+    { "id": "w_kuruma", "file": "words/w_kuruma.mp3", "ttsText": "車、", "label": "くるま" },
+    { "id": "w_basu", "file": "words/w_basu.mp3", "ttsText": "バス、", "label": "ばす" },
+    { "id": "w_takushii", "file": "words/w_takushii.mp3", "ttsText": "タクシー、", "label": "たくしー" },
+    { "id": "w_densha", "file": "words/w_densha.mp3", "ttsText": "電車、", "label": "でんしゃ" },
+    { "id": "w_shinkansen", "file": "words/w_shinkansen.mp3", "ttsText": "新幹線、", "label": "しんかんせん" },
+    { "id": "w_kikansha", "file": "words/w_kikansha.mp3", "ttsText": "機関車、", "label": "きかんしゃ" },
+    { "id": "w_shoubousha", "file": "words/w_shoubousha.mp3", "ttsText": "消防車、", "label": "しょうぼうしゃ" },
+    { "id": "w_patokaa", "file": "words/w_patokaa.mp3", "ttsText": "パトカー、", "label": "ぱとかー" },
+    { "id": "w_kyuukyuusha", "file": "words/w_kyuukyuusha.mp3", "ttsText": "救急車、", "label": "きゅうきゅうしゃ" },
+    { "id": "w_hikouki", "file": "words/w_hikouki.mp3", "ttsText": "飛行機、", "label": "ひこうき" },
+    { "id": "w_herikoputaa", "file": "words/w_herikoputaa.mp3", "ttsText": "ヘリコプター、", "label": "へりこぷたー" },
+    { "id": "w_fune", "file": "words/w_fune.mp3", "ttsText": "船、", "label": "ふね" },
+    { "id": "w_torakutaa", "file": "words/w_torakutaa.mp3", "ttsText": "トラクター、", "label": "とらくたー" },
+    { "id": "w_jitensha", "file": "words/w_jitensha.mp3", "ttsText": "自転車、", "label": "じてんしゃ" },
+    { "id": "w_torakku", "file": "words/w_torakku.mp3", "ttsText": "トラック、", "label": "とらっく" },
+
+    { "id": "w_ringo", "file": "words/w_ringo.mp3", "ttsText": "りんご、", "label": "りんご" },
+    { "id": "w_banana", "file": "words/w_banana.mp3", "ttsText": "バナナ、", "label": "ばなな" },
+    { "id": "w_ichigo", "file": "words/w_ichigo.mp3", "ttsText": "いちご、", "label": "いちご" },
+    { "id": "w_mikan", "file": "words/w_mikan.mp3", "ttsText": "みかん、", "label": "みかん" },
+    { "id": "w_budou", "file": "words/w_budou.mp3", "ttsText": "ぶどう、", "label": "ぶどう" },
+    { "id": "w_momo", "file": "words/w_momo.mp3", "ttsText": "もも、", "label": "もも" },
+    { "id": "w_meron", "file": "words/w_meron.mp3", "ttsText": "メロン、", "label": "めろん" },
+    { "id": "w_suika", "file": "words/w_suika.mp3", "ttsText": "すいか、", "label": "すいか" },
+    { "id": "w_sakuranbo", "file": "words/w_sakuranbo.mp3", "ttsText": "さくらんぼ、", "label": "さくらんぼ" },
+    { "id": "w_kiui", "file": "words/w_kiui.mp3", "ttsText": "キウイ、", "label": "きうい" },
+    { "id": "w_painappuru", "file": "words/w_painappuru.mp3", "ttsText": "パイナップル、", "label": "ぱいなっぷる" },
+    { "id": "w_nashi", "file": "words/w_nashi.mp3", "ttsText": "梨、", "label": "なし" },
+    { "id": "w_remon", "file": "words/w_remon.mp3", "ttsText": "レモン、", "label": "れもん" },
+    { "id": "w_mangoo", "file": "words/w_mangoo.mp3", "ttsText": "マンゴー、", "label": "まんごー" },
+    { "id": "w_buruuberii", "file": "words/w_buruuberii.mp3", "ttsText": "ブルーベリー、", "label": "ぶるーべりー" },
+
+    { "id": "w_onigiri", "file": "words/w_onigiri.mp3", "ttsText": "おにぎり、", "label": "おにぎり" },
+    { "id": "w_karee", "file": "words/w_karee.mp3", "ttsText": "カレー、", "label": "かれー" },
+    { "id": "w_osushi", "file": "words/w_osushi.mp3", "ttsText": "お寿司、", "label": "おすし" },
+    { "id": "w_udon", "file": "words/w_udon.mp3", "ttsText": "うどん、", "label": "うどん" },
+    { "id": "w_raamen", "file": "words/w_raamen.mp3", "ttsText": "ラーメン、", "label": "らーめん" },
+    { "id": "w_supageti", "file": "words/w_supageti.mp3", "ttsText": "スパゲッティ、", "label": "すぱげてぃ" },
+    { "id": "w_pan", "file": "words/w_pan.mp3", "ttsText": "パン、", "label": "ぱん" },
+    { "id": "w_hanbaagu", "file": "words/w_hanbaagu.mp3", "ttsText": "ハンバーグ、", "label": "はんばーぐ" },
+    { "id": "w_tamagoyaki", "file": "words/w_tamagoyaki.mp3", "ttsText": "卵焼き、", "label": "たまごやき" },
+    { "id": "w_keeki", "file": "words/w_keeki.mp3", "ttsText": "ケーキ、", "label": "けーき" },
+    { "id": "w_purin", "file": "words/w_purin.mp3", "ttsText": "プリン、", "label": "ぷりん" },
+    { "id": "w_aisukuriimu", "file": "words/w_aisukuriimu.mp3", "ttsText": "アイスクリーム、", "label": "あいすくりーむ" },
+    { "id": "w_kukkii", "file": "words/w_kukkii.mp3", "ttsText": "クッキー、", "label": "くっきー" },
+    { "id": "w_doonatsu", "file": "words/w_doonatsu.mp3", "ttsText": "ドーナツ、", "label": "どーなつ" },
+    { "id": "w_poppukoon", "file": "words/w_poppukoon.mp3", "ttsText": "ポップコーン、", "label": "ぽっぷこーん" },
+
+    { "id": "w_aka", "file": "words/w_aka.mp3", "ttsText": "赤、", "label": "あか" },
+    { "id": "w_ao", "file": "words/w_ao.mp3", "ttsText": "青、", "label": "あお" },
+    { "id": "w_kiiro", "file": "words/w_kiiro.mp3", "ttsText": "黄色、", "label": "きいろ" },
+    { "id": "w_midori", "file": "words/w_midori.mp3", "ttsText": "緑、", "label": "みどり" },
+    { "id": "w_pinku", "file": "words/w_pinku.mp3", "ttsText": "ピンク、", "label": "ぴんく" },
+    { "id": "w_orenji", "file": "words/w_orenji.mp3", "ttsText": "オレンジ、", "label": "おれんじ" },
+    { "id": "w_mizuiro", "file": "words/w_mizuiro.mp3", "ttsText": "水色、", "label": "みずいろ" },
+    { "id": "w_murasaki", "file": "words/w_murasaki.mp3", "ttsText": "紫、", "label": "むらさき" },
+    { "id": "w_shiro", "file": "words/w_shiro.mp3", "ttsText": "白、", "label": "しろ" },
+    { "id": "w_kuro", "file": "words/w_kuro.mp3", "ttsText": "黒、", "label": "くろ" },
+    { "id": "w_chairo", "file": "words/w_chairo.mp3", "ttsText": "茶色、", "label": "ちゃいろ" },
+    { "id": "w_guree", "file": "words/w_guree.mp3", "ttsText": "グレー、", "label": "ぐれー" },
+    { "id": "w_kiniro", "file": "words/w_kiniro.mp3", "ttsText": "金色、", "label": "きんいろ" },
+    { "id": "w_giniro", "file": "words/w_giniro.mp3", "ttsText": "銀色、", "label": "ぎんいろ" },
+    { "id": "w_nijiiro", "file": "words/w_nijiiro.mp3", "ttsText": "虹色、", "label": "にじいろ" },
+
+    { "id": "w_sakura", "file": "words/w_sakura.mp3", "ttsText": "さくら、", "label": "さくら" },
+    { "id": "w_chuurippu", "file": "words/w_chuurippu.mp3", "ttsText": "チューリップ、", "label": "ちゅーりっぷ" },
+    { "id": "w_tanpopo", "file": "words/w_tanpopo.mp3", "ttsText": "たんぽぽ、", "label": "たんぽぽ" },
+    { "id": "w_himawari", "file": "words/w_himawari.mp3", "ttsText": "ひまわり、", "label": "ひまわり" },
+    { "id": "w_kakigoori", "file": "words/w_kakigoori.mp3", "ttsText": "かき氷、", "label": "かきごおり" },
+    { "id": "w_hanabi", "file": "words/w_hanabi.mp3", "ttsText": "花火、", "label": "はなび" },
+    { "id": "w_momiji", "file": "words/w_momiji.mp3", "ttsText": "もみじ、", "label": "もみじ" },
+    { "id": "w_donguri", "file": "words/w_donguri.mp3", "ttsText": "どんぐり、", "label": "どんぐり" },
+    { "id": "w_yakiimo", "file": "words/w_yakiimo.mp3", "ttsText": "焼き芋、", "label": "やきいも" },
+    { "id": "w_kurisumasu", "file": "words/w_kurisumasu.mp3", "ttsText": "クリスマス、", "label": "くりすます" },
+    { "id": "w_yukidaruma", "file": "words/w_yukidaruma.mp3", "ttsText": "雪だるま、", "label": "ゆきだるま" },
+    { "id": "w_oshougatsu", "file": "words/w_oshougatsu.mp3", "ttsText": "お正月、", "label": "おしょうがつ" },
+    { "id": "w_koinobori", "file": "words/w_koinobori.mp3", "ttsText": "こいのぼり、", "label": "こいのぼり" },
+    { "id": "w_tanabata", "file": "words/w_tanabata.mp3", "ttsText": "七夕、", "label": "たなばた" },
+    { "id": "w_ohinasama", "file": "words/w_ohinasama.mp3", "ttsText": "お雛様、", "label": "おひなさま" },
+
+    { "id": "w_choucho", "file": "words/w_choucho.mp3", "ttsText": "ちょうちょ、", "label": "ちょうちょ" },
+    { "id": "w_mitsubachi", "file": "words/w_mitsubachi.mp3", "ttsText": "みつばち、", "label": "みつばち" },
+    { "id": "w_tentoumushi", "file": "words/w_tentoumushi.mp3", "ttsText": "てんとう虫、", "label": "てんとうむし" },
+    { "id": "w_batta", "file": "words/w_batta.mp3", "ttsText": "バッタ、", "label": "ばった" },
+    { "id": "w_ari", "file": "words/w_ari.mp3", "ttsText": "ありさん、", "label": "あり" },
+    { "id": "w_katatsumuri", "file": "words/w_katatsumuri.mp3", "ttsText": "かたつむり、", "label": "かたつむり" },
+    { "id": "w_kabutomushi", "file": "words/w_kabutomushi.mp3", "ttsText": "カブトムシ、", "label": "かぶとむし" },
+    { "id": "w_aomushi", "file": "words/w_aomushi.mp3", "ttsText": "あおむし、", "label": "あおむし" },
+    { "id": "w_hotaru", "file": "words/w_hotaru.mp3", "ttsText": "ホタル、", "label": "ほたる" },
+    { "id": "w_tonbo", "file": "words/w_tonbo.mp3", "ttsText": "とんぼ、", "label": "とんぼ" },
+    { "id": "w_semi", "file": "words/w_semi.mp3", "ttsText": "セミ、", "label": "せみ" },
+    { "id": "w_suzumushi", "file": "words/w_suzumushi.mp3", "ttsText": "鈴虫、", "label": "すずむし" },
+    { "id": "w_koorogi", "file": "words/w_koorogi.mp3", "ttsText": "コオロギ、", "label": "こおろぎ" },
+    { "id": "w_kamakiri", "file": "words/w_kamakiri.mp3", "ttsText": "カマキリ、", "label": "かまきり" },
+    { "id": "w_mimizu", "file": "words/w_mimizu.mp3", "ttsText": "みみず、", "label": "みみず" },
+
+    { "id": "w_iruka", "file": "words/w_iruka.mp3", "ttsText": "イルカ、", "label": "いるか" },
+    { "id": "w_kujira", "file": "words/w_kujira.mp3", "ttsText": "くじら、", "label": "くじら" },
+    { "id": "w_same", "file": "words/w_same.mp3", "ttsText": "サメ、", "label": "さめ" },
+    { "id": "w_tako", "file": "words/w_tako.mp3", "ttsText": "タコ、", "label": "たこ" },
+    { "id": "w_ika", "file": "words/w_ika.mp3", "ttsText": "イカ、", "label": "いか" },
+    { "id": "w_kani", "file": "words/w_kani.mp3", "ttsText": "カニ、", "label": "かに" },
+    { "id": "w_osakana", "file": "words/w_osakana.mp3", "ttsText": "おさかな、", "label": "おさかな" },
+    { "id": "w_kumanomi", "file": "words/w_kumanomi.mp3", "ttsText": "クマノミ、", "label": "くまのみ" },
+    { "id": "w_fugu", "file": "words/w_fugu.mp3", "ttsText": "フグ、", "label": "ふぐ" },
+    { "id": "w_kurage", "file": "words/w_kurage.mp3", "ttsText": "クラゲ、", "label": "くらげ" },
+    { "id": "w_azarashi", "file": "words/w_azarashi.mp3", "ttsText": "アザラシ、", "label": "あざらし" },
+    { "id": "w_ebi", "file": "words/w_ebi.mp3", "ttsText": "エビ、", "label": "えび" },
+    { "id": "w_kaigara", "file": "words/w_kaigara.mp3", "ttsText": "貝殻、", "label": "かいがら" },
+    { "id": "w_hitode", "file": "words/w_hitode.mp3", "ttsText": "ヒトデ、", "label": "ひとで" },
+    { "id": "w_sango", "file": "words/w_sango.mp3", "ttsText": "サンゴ、", "label": "さんご" },
+
+    { "id": "w_piano", "file": "words/w_piano.mp3", "ttsText": "ピアノ、", "label": "ぴあの" },
+    { "id": "w_rappa", "file": "words/w_rappa.mp3", "ttsText": "ラッパ、", "label": "らっぱ" },
+    { "id": "w_taiko", "file": "words/w_taiko.mp3", "ttsText": "たいこ、", "label": "たいこ" },
+    { "id": "w_marakasu", "file": "words/w_marakasu.mp3", "ttsText": "マラカス、", "label": "まらかす" },
+    { "id": "w_suzu", "file": "words/w_suzu.mp3", "ttsText": "すず、", "label": "すず" },
+    { "id": "w_wadaiko", "file": "words/w_wadaiko.mp3", "ttsText": "和太鼓、", "label": "わだいこ" },
+    { "id": "w_gitaa", "file": "words/w_gitaa.mp3", "ttsText": "ギター、", "label": "ぎたー" },
+    { "id": "w_baiorin", "file": "words/w_baiorin.mp3", "ttsText": "バイオリン、", "label": "ばいおりん" },
+    { "id": "w_fue", "file": "words/w_fue.mp3", "ttsText": "笛、", "label": "ふえ" },
+    { "id": "w_sakkusu", "file": "words/w_sakkusu.mp3", "ttsText": "サックス、", "label": "さっくす" },
+    { "id": "w_akoodeion", "file": "words/w_akoodeion.mp3", "ttsText": "アコーディオン、", "label": "あこーでぃおん" },
+    { "id": "w_toraianguru", "file": "words/w_toraianguru.mp3", "ttsText": "トライアングル、", "label": "とらいあんぐる" },
+    { "id": "w_maiku", "file": "words/w_maiku.mp3", "ttsText": "マイク、", "label": "まいく" },
+    { "id": "w_uta", "file": "words/w_uta.mp3", "ttsText": "お歌、", "label": "うた" },
+    { "id": "w_ongaku", "file": "words/w_ongaku.mp3", "ttsText": "音楽、", "label": "おんがく" },
+
+    { "id": "w_sakkaa", "file": "words/w_sakkaa.mp3", "ttsText": "サッカー、", "label": "さっかー" },
+    { "id": "w_yakyuu", "file": "words/w_yakyuu.mp3", "ttsText": "野球、", "label": "やきゅう" },
+    { "id": "w_basuketto", "file": "words/w_basuketto.mp3", "ttsText": "バスケット、", "label": "ばすけっと" },
+    { "id": "w_tenisu", "file": "words/w_tenisu.mp3", "ttsText": "テニス、", "label": "てにす" },
+    { "id": "w_bareebooru", "file": "words/w_bareebooru.mp3", "ttsText": "バレーボール、", "label": "ばれーぼーる" },
+    { "id": "w_takkyuu", "file": "words/w_takkyuu.mp3", "ttsText": "卓球、", "label": "たっきゅう" },
+    { "id": "w_kakekko", "file": "words/w_kakekko.mp3", "ttsText": "かけっこ、", "label": "かけっこ" },
+    { "id": "w_suiei", "file": "words/w_suiei.mp3", "ttsText": "水泳、", "label": "すいえい" },
+    { "id": "w_taisou", "file": "words/w_taisou.mp3", "ttsText": "体操、", "label": "たいそう" },
+    { "id": "w_sukeeto", "file": "words/w_sukeeto.mp3", "ttsText": "スケート、", "label": "すけーと" },
+    { "id": "w_sukii", "file": "words/w_sukii.mp3", "ttsText": "スキー、", "label": "すきー" },
+    { "id": "w_saafin", "file": "words/w_saafin.mp3", "ttsText": "サーフィン、", "label": "さーふぃん" },
+    { "id": "w_booringu", "file": "words/w_booringu.mp3", "ttsText": "ボーリング、", "label": "ぼーりんぐ" },
+    { "id": "w_gorufu", "file": "words/w_gorufu.mp3", "ttsText": "ゴルフ、", "label": "ごるふ" },
+    { "id": "w_kinmedaru", "file": "words/w_kinmedaru.mp3", "ttsText": "金メダル、", "label": "きんめだる" },
+
+    { "id": "w_hare", "file": "words/w_hare.mp3", "ttsText": "晴れ、", "label": "はれ" },
+    { "id": "w_kumori", "file": "words/w_kumori.mp3", "ttsText": "曇り、", "label": "くもり" },
+    { "id": "w_ame", "file": "words/w_ame.mp3", "ttsText": "雨、", "label": "あめ" },
+    { "id": "w_niji", "file": "words/w_niji.mp3", "ttsText": "虹、", "label": "にじ" },
+    { "id": "w_ohisama", "file": "words/w_ohisama.mp3", "ttsText": "お日様、", "label": "おひさま" },
+    { "id": "w_kaze", "file": "words/w_kaze.mp3", "ttsText": "風、", "label": "かぜ" },
+    { "id": "w_yuki", "file": "words/w_yuki.mp3", "ttsText": "雪、", "label": "ゆき" },
+    { "id": "w_yukiasobi", "file": "words/w_yukiasobi.mp3", "ttsText": "雪遊び、", "label": "ゆきあそび" },
+    { "id": "w_mizutamari", "file": "words/w_mizutamari.mp3", "ttsText": "水たまり、", "label": "みずたまり" },
+    { "id": "w_otsukisama", "file": "words/w_otsukisama.mp3", "ttsText": "お月様、", "label": "おつきさま" },
+    { "id": "w_ohoshisama", "file": "words/w_ohoshisama.mp3", "ttsText": "お星様、", "label": "おほしさま" },
+    { "id": "w_nagareboshi", "file": "words/w_nagareboshi.mp3", "ttsText": "流れ星、", "label": "ながれぼし" },
+    { "id": "w_asayake", "file": "words/w_asayake.mp3", "ttsText": "朝焼け、", "label": "あさやけ" },
+    { "id": "w_yuuyake", "file": "words/w_yuuyake.mp3", "ttsText": "夕焼け、", "label": "ゆうやけ" },
+    { "id": "w_kaminari", "file": "words/w_kaminari.mp3", "ttsText": "かみなり、", "label": "かみなり" },
+
+    { "id": "w_suberidai", "file": "words/w_suberidai.mp3", "ttsText": "すべり台、", "label": "すべりだい" },
+    { "id": "w_sunaba", "file": "words/w_sunaba.mp3", "ttsText": "砂場、", "label": "すなば" },
+    { "id": "w_shabondama", "file": "words/w_shabondama.mp3", "ttsText": "シャボン玉、", "label": "しゃぼんだま" },
+    { "id": "w_jangurujimu", "file": "words/w_jangurujimu.mp3", "ttsText": "ジャングルジム、", "label": "じゃんぐるじむ" },
+    { "id": "w_shiisoo", "file": "words/w_shiisoo.mp3", "ttsText": "シーソー、", "label": "しーそー" },
+    { "id": "w_noboribou", "file": "words/w_noboribou.mp3", "ttsText": "のぼり棒、", "label": "のぼりぼう" },
+    { "id": "w_fuusen", "file": "words/w_fuusen.mp3", "ttsText": "風船、", "label": "ふうせん" },
+    { "id": "w_takoage", "file": "words/w_takoage.mp3", "ttsText": "たこあげ、", "label": "たこあげ" },
+    { "id": "w_booru", "file": "words/w_booru.mp3", "ttsText": "ボール、", "label": "ぼーる" },
+    { "id": "w_sanrinsha", "file": "words/w_sanrinsha.mp3", "ttsText": "三輪車、", "label": "さんりんしゃ" },
+    { "id": "w_kikkuboodo", "file": "words/w_kikkuboodo.mp3", "ttsText": "キックボード、", "label": "きっくぼーど" },
+    { "id": "w_meriigoorando", "file": "words/w_meriigoorando.mp3", "ttsText": "メリーゴーランド、", "label": "めりーごーらんど" },
+    { "id": "w_onigokko", "file": "words/w_onigokko.mp3", "ttsText": "おにごっこ、", "label": "おにごっこ" },
+    { "id": "w_kakurenbo", "file": "words/w_kakurenbo.mp3", "ttsText": "かくれんぼ、", "label": "かくれんぼ" },
+    { "id": "w_mizuasobi", "file": "words/w_mizuasobi.mp3", "ttsText": "水遊び、", "label": "みずあそび" },
+
+    { "id": "w_tiishatsu", "file": "words/w_tiishatsu.mp3", "ttsText": "Tシャツ、", "label": "てぃーしゃつ" },
+    { "id": "w_zubon", "file": "words/w_zubon.mp3", "ttsText": "ズボン、", "label": "ずぼん" },
+    { "id": "w_wanpiisu", "file": "words/w_wanpiisu.mp3", "ttsText": "ワンピース、", "label": "わんぴーす" },
+    { "id": "w_boushi", "file": "words/w_boushi.mp3", "ttsText": "帽子、", "label": "ぼうし" },
+    { "id": "w_ribon", "file": "words/w_ribon.mp3", "ttsText": "リボン、", "label": "りぼん" },
+    { "id": "w_megane", "file": "words/w_megane.mp3", "ttsText": "めがね、", "label": "めがね" },
+    { "id": "w_kutsu", "file": "words/w_kutsu.mp3", "ttsText": "くつ、", "label": "くつ" },
+    { "id": "w_kutsushita", "file": "words/w_kutsushita.mp3", "ttsText": "くつした、", "label": "くつした" },
+    { "id": "w_nagagutsu", "file": "words/w_nagagutsu.mp3", "ttsText": "ながぐつ、", "label": "ながぐつ" },
+    { "id": "w_kooto", "file": "words/w_kooto.mp3", "ttsText": "コート、", "label": "こーと" },
+    { "id": "w_mafuraa", "file": "words/w_mafuraa.mp3", "ttsText": "マフラー、", "label": "まふらー" },
+    { "id": "w_tebukuro", "file": "words/w_tebukuro.mp3", "ttsText": "てぶくろ、", "label": "てぶくろ" },
+    { "id": "w_pajama", "file": "words/w_pajama.mp3", "ttsText": "パジャマ、", "label": "ぱじゃま" },
+    { "id": "w_mizugi", "file": "words/w_mizugi.mp3", "ttsText": "水着、", "label": "みずぎ" },
+    { "id": "w_kimono", "file": "words/w_kimono.mp3", "ttsText": "着物、", "label": "きもの" },
+
+    { "id": "w_mama", "file": "words/w_mama.mp3", "ttsText": "ママ、", "label": "まま" },
+    { "id": "w_papa", "file": "words/w_papa.mp3", "ttsText": "パパ、", "label": "ぱぱ" },
+    { "id": "w_akachan", "file": "words/w_akachan.mp3", "ttsText": "赤ちゃん、", "label": "あかちゃん" },
+    { "id": "w_ojiichan", "file": "words/w_ojiichan.mp3", "ttsText": "おじいちゃん、", "label": "おじいちゃん" },
+    { "id": "w_obaachan", "file": "words/w_obaachan.mp3", "ttsText": "おばあちゃん、", "label": "おばあちゃん" },
+    { "id": "w_kazoku", "file": "words/w_kazoku.mp3", "ttsText": "家族みんなで、", "label": "かぞく" },
+    { "id": "w_oniichan", "file": "words/w_oniichan.mp3", "ttsText": "お兄ちゃん、", "label": "おにいちゃん" },
+    { "id": "w_oneechan", "file": "words/w_oneechan.mp3", "ttsText": "お姉ちゃん、", "label": "おねえちゃん" },
+    { "id": "w_futago", "file": "words/w_futago.mp3", "ttsText": "ふたごちゃん、", "label": "ふたごちゃん" },
+    { "id": "w_sensei", "file": "words/w_sensei.mp3", "ttsText": "先生、", "label": "せんせい" },
+    { "id": "w_otomodachi", "file": "words/w_otomodachi.mp3", "ttsText": "おともだち、", "label": "おともだち" },
+    { "id": "w_oishasan", "file": "words/w_oishasan.mp3", "ttsText": "お医者さん、", "label": "おいしゃさん" },
+    { "id": "w_gyuu", "file": "words/w_gyuu.mp3", "ttsText": "ぎゅー、", "label": "ぎゅー" },
+    { "id": "w_egao", "file": "words/w_egao.mp3", "ttsText": "にこにこ笑顔、", "label": "えがお" },
+    { "id": "w_purezento", "file": "words/w_purezento.mp3", "ttsText": "プレゼント、", "label": "ぷれぜんと" },
+
+    { "id": "w_ohayou", "file": "words/w_ohayou.mp3", "ttsText": "おはよう、", "label": "おはよう" },
+    { "id": "w_konnichiwa", "file": "words/w_konnichiwa.mp3", "ttsText": "こんにちは、", "label": "こんにちは" },
+    { "id": "w_konbanwa", "file": "words/w_konbanwa.mp3", "ttsText": "こんばんは、", "label": "こんばんは" },
+    { "id": "w_arigatou", "file": "words/w_arigatou.mp3", "ttsText": "ありがとう、", "label": "ありがとう" },
+    { "id": "w_gomennasai", "file": "words/w_gomennasai.mp3", "ttsText": "ごめんなさい、", "label": "ごめんなさい" },
+    { "id": "w_iiyo", "file": "words/w_iiyo.mp3", "ttsText": "いいよ、", "label": "いいよ" },
+    { "id": "w_itadakimasu", "file": "words/w_itadakimasu.mp3", "ttsText": "いただきます！", "label": "いただきます" },
+    { "id": "w_gochisousama", "file": "words/w_gochisousama.mp3", "ttsText": "ごちそうさま、", "label": "ごちそうさま" },
+    { "id": "w_oishii", "file": "words/w_oishii.mp3", "ttsText": "おいしい、", "label": "おいしい" },
+    { "id": "w_ittekimasu", "file": "words/w_ittekimasu.mp3", "ttsText": "いってきます、", "label": "いってきます" },
+    { "id": "w_tadaima", "file": "words/w_tadaima.mp3", "ttsText": "ただいま、", "label": "ただいま" },
+    { "id": "w_okaeri", "file": "words/w_okaeri.mp3", "ttsText": "おかえり、", "label": "おかえり" },
+    { "id": "w_baibai", "file": "words/w_baibai.mp3", "ttsText": "バイバイ、", "label": "ばいばい" },
+    { "id": "w_matane", "file": "words/w_matane.mp3", "ttsText": "またね、", "label": "またね" },
+    { "id": "w_oyasumi", "file": "words/w_oyasumi.mp3", "ttsText": "おやすみ、", "label": "おやすみ" }
+  ],
+  "reactions": [
+    {
+      "id": "r_like_a",
+      "setId": "like",
+      "joinMode": "pause",
+      "file": "reactions/r_like_a.mp3",
+      "ttsText": "大好きなんだね！先生も好きだよ！",
+      "displaySuffix": "！ だいすきなんだね！ せんせいも すきだよ！",
+      "mood": "bright and affectionate"
+    },
+    {
+      "id": "r_like_b",
+      "setId": "like",
+      "joinMode": "pause",
+      "file": "reactions/r_like_b.mp3",
+      "ttsText": "わあ、素敵だね！",
+      "displaySuffix": "！ わあ、すてきだね！",
+      "mood": "delighted and amazed"
+    },
+    {
+      "id": "r_like_c",
+      "setId": "like",
+      "joinMode": "pause",
+      "file": "reactions/r_like_c.mp3",
+      "ttsText": "上手に選べたね！先生もうれしいな！",
+      "displaySuffix": "！ じょうずに えらべたね！ せんせいも うれしいな！",
+      "mood": "gentle praise and encouraging"
+    },
+    {
+      "id": "r_like_d",
+      "setId": "like",
+      "joinMode": "pause",
+      "file": "reactions/r_like_d.mp3",
+      "ttsText": "いいねえ、とってもいいと思うよ！",
+      "displaySuffix": "！ いいねえ、とっても いいとおもうよ！",
+      "mood": "warm and reassuring"
+    },
+
+    {
+      "id": "r_play_a",
+      "setId": "play",
+      "joinMode": "pause",
+      "file": "reactions/r_play_a.mp3",
+      "ttsText": "一緒だと、楽しそうだね！",
+      "displaySuffix": "！ いっしょだと、たのしそうだね！",
+      "mood": "playful and cheerful"
+    },
+    {
+      "id": "r_play_b",
+      "setId": "play",
+      "joinMode": "pause",
+      "file": "reactions/r_play_b.mp3",
+      "ttsText": "先生もだーい好きだよ！",
+      "displaySuffix": "！ せんせいも だーいすきだよ！",
+      "mood": "excited and affectionate"
+    },
+    {
+      "id": "r_play_c",
+      "setId": "play",
+      "joinMode": "pause",
+      "file": "reactions/r_play_c.mp3",
+      "ttsText": "好きなんだね！にこにこしちゃうね！",
+      "displaySuffix": "！ すきなんだね！ にこにこ しちゃうね！",
+      "mood": "warm and smiling"
+    },
+    {
+      "id": "r_play_d",
+      "setId": "play",
+      "joinMode": "pause",
+      "file": "reactions/r_play_d.mp3",
+      "ttsText": "わあ、いいなあ！一緒に遊ぼうね！",
+      "displaySuffix": "！ わあ、いいなあ！ いっしょに あそぼうね！",
+      "mood": "friendly and inviting"
+    },
+
+    {
+      "id": "r_ride_a",
+      "setId": "ride",
+      "joinMode": "pause",
+      "file": "reactions/r_ride_a.mp3",
+      "ttsText": "乗ってみたいなあ！出発進行！",
+      "displaySuffix": "！ のってみたいなあ！ しゅっぱつ しんこう！",
+      "mood": "excited and rhythmic"
+    },
+    {
+      "id": "r_ride_b",
+      "setId": "ride",
+      "joinMode": "pause",
+      "file": "reactions/r_ride_b.mp3",
+      "ttsText": "わあ、かっこいいね！",
+      "displaySuffix": "！ わあ、かっこいいね！",
+      "mood": "impressed and bright"
+    },
+    {
+      "id": "r_ride_c",
+      "setId": "ride",
+      "joinMode": "pause",
+      "file": "reactions/r_ride_c.mp3",
+      "ttsText": "素敵だね！どこへ行こうかな？",
+      "displaySuffix": "！ すてきだね！ どこへ いこうかな？",
+      "mood": "curious and gentle"
+    },
+    {
+      "id": "r_ride_d",
+      "setId": "ride",
+      "joinMode": "pause",
+      "file": "reactions/r_ride_d.mp3",
+      "ttsText": "楽しそうだね！先生も乗りたいなあ！",
+      "displaySuffix": "！ たのしそうだね！ せんせいも のりたいなあ！",
+      "mood": "cheerful and playful"
+    },
+
+    {
+      "id": "r_eat_a",
+      "setId": "eat",
+      "joinMode": "pause",
+      "file": "reactions/r_eat_a.mp3",
+      "ttsText": "おいしいよね！先生もだーいすき！",
+      "displaySuffix": "！ おいしいよね！ せんせいも だーいすき！",
+      "mood": "warm and yummy"
+    },
+    {
+      "id": "r_eat_b",
+      "setId": "eat",
+      "joinMode": "pause",
+      "file": "reactions/r_eat_b.mp3",
+      "ttsText": "食べたいんだね！もぐもぐぱくぱく！",
+      "displaySuffix": "！ たべたいんだね！ もぐもぐ ぱくぱく！",
+      "mood": "playful and cheerful"
+    },
+    {
+      "id": "r_eat_c",
+      "setId": "eat",
+      "joinMode": "pause",
+      "file": "reactions/r_eat_c.mp3",
+      "ttsText": "わあ！とってもおいしそうだね！",
+      "displaySuffix": "！ わあ！ とっても おいしそうだね！",
+      "mood": "gentle praise and smiling"
+    },
+    {
+      "id": "r_eat_d",
+      "setId": "eat",
+      "joinMode": "pause",
+      "file": "reactions/r_eat_d.mp3",
+      "ttsText": "いいねえ！おやつにぴったりだね！",
+      "displaySuffix": "！ いいねえ！ おやつに ぴったりだね！",
+      "mood": "bright and happy"
+    },
+
+    {
+      "id": "r_wear_a",
+      "setId": "wear",
+      "joinMode": "pause",
+      "file": "reactions/r_wear_a.mp3",
+      "ttsText": "とっても似合いそうだね！",
+      "displaySuffix": "！ とっても にあいそうだね！",
+      "mood": "warm and admiring"
+    },
+    {
+      "id": "r_wear_b",
+      "setId": "wear",
+      "joinMode": "pause",
+      "file": "reactions/r_wear_b.mp3",
+      "ttsText": "おしゃれで素敵だね！",
+      "displaySuffix": "！ おしゃれで すてきだね！",
+      "mood": "bright and praising"
+    },
+    {
+      "id": "r_wear_c",
+      "setId": "wear",
+      "joinMode": "pause",
+      "file": "reactions/r_wear_c.mp3",
+      "ttsText": "かわいいね！お出かけしよう！",
+      "displaySuffix": "！ かわいいね！ おでかけしよう！",
+      "mood": "cheerful and inviting"
+    },
+    {
+      "id": "r_wear_d",
+      "setId": "wear",
+      "joinMode": "pause",
+      "file": "reactions/r_wear_d.mp3",
+      "ttsText": "いいねえ！お気に入りなんだね！",
+      "displaySuffix": "！ いいねえ！ おきにいり なんだね！",
+      "mood": "gentle and smiling"
+    },
+
+    {
+      "id": "r_greet_a",
+      "setId": "greet",
+      "joinMode": "pause",
+      "file": "reactions/r_greet_a.mp3",
+      "ttsText": "元気いっぱいで素敵だね！",
+      "displaySuffix": "！ げんきいっぱいで すてきだね！",
+      "mood": "energetic and praising"
+    },
+    {
+      "id": "r_greet_b",
+      "setId": "greet",
+      "joinMode": "pause",
+      "file": "reactions/r_greet_b.mp3",
+      "ttsText": "にこにこ言えて、かっこいいな！",
+      "displaySuffix": "！ にこにこ いえて、かっこいいな！",
+      "mood": "happy and admiring"
+    },
+    {
+      "id": "r_greet_c",
+      "setId": "greet",
+      "joinMode": "pause",
+      "file": "reactions/r_greet_c.mp3",
+      "ttsText": "上手に言えたね！先生もうれしいよ！",
+      "displaySuffix": "！ じょうずに いえたね！ せんせいも うれしいよ！",
+      "mood": "warm and encouraging"
+    },
+    {
+      "id": "r_greet_d",
+      "setId": "greet",
+      "joinMode": "pause",
+      "file": "reactions/r_greet_d.mp3",
+      "ttsText": "心がぽかぽかするね！ありがとう！",
+      "displaySuffix": "！ こころが ぽかぽか するね！ ありがとう！",
+      "mood": "gentle and affectionate"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "b_animals_to_vehicles",
+      "fromTheme": "animals",
+      "toTheme": "vehicles",
+      "file": "bridges/b_animals_to_vehicles.mp3",
+      "ttsText": "動物さんのお話、とっても楽しかったね！次は、いろんな乗り物のお話をしようね！",
+      "displayText": "どうぶつさんの おはなし、とっても たのしかったね！ つぎは いろんな のりものの おはなしを しようね！"
+    },
+    {
+      "id": "b_vehicles_to_fruits",
+      "fromTheme": "vehicles",
+      "toTheme": "fruits",
+      "file": "bridges/b_vehicles_to_fruits.mp3",
+      "ttsText": "乗り物のお話、わくわくしたね！次は、おいしい果物のお話をしようね！",
+      "displayText": "のりものの おはなし、わくわく したね！ つぎは おいしい くだものの おはなしを しようね！"
+    },
+    {
+      "id": "b_fruits_to_foods",
+      "fromTheme": "fruits",
+      "toTheme": "foods",
+      "file": "bridges/b_fruits_to_foods.mp3",
+      "ttsText": "果物のお話、おいしそうだったね！次は、おいしい食べ物のお話をしようね！",
+      "displayText": "くだものの おはなし、おいしそうだったね！ つぎは おいしい たべものの おはなしを しようね！"
+    },
+    {
+      "id": "b_foods_to_colors",
+      "fromTheme": "foods",
+      "toTheme": "colors",
+      "file": "bridges/b_foods_to_colors.mp3",
+      "ttsText": "食べ物のお話、お腹がすいちゃったね！次は、きれいな色のお話をしようね！",
+      "displayText": "たべものの おはなし、おなかが すいちゃったね！ つぎは きれいな いろの おはなしを しようね！"
+    },
+    {
+      "id": "b_colors_to_seasons",
+      "fromTheme": "colors",
+      "toTheme": "seasons",
+      "file": "bridges/b_colors_to_seasons.mp3",
+      "ttsText": "いろんな色のお話、素敵だったね！次は、楽しい季節のお話をしようね！",
+      "displayText": "いろんな いろの おはなし、すてきだったね！ つぎは たのしい きせつの おはなしを しようね！"
+    },
+    {
+      "id": "b_seasons_to_insects",
+      "fromTheme": "seasons",
+      "toTheme": "insects",
+      "file": "bridges/b_seasons_to_insects.mp3",
+      "ttsText": "季節のお話、わくわくしたね！次は、いろんな虫さんのお話をしようね！",
+      "displayText": "きせつの おはなし、わくわく したね！ つぎは いろんな むしさんの おはなしを しようね！"
+    },
+    {
+      "id": "b_insects_to_sea",
+      "fromTheme": "insects",
+      "toTheme": "sea",
+      "file": "bridges/b_insects_to_sea.mp3",
+      "ttsText": "虫さんのお話、おもしろかったね！次は、海の生き物のお話をしようね！",
+      "displayText": "むしさんの おはなし、おもしろかったね！ つぎは うみの いきものの おはなしを しようね！"
+    },
+    {
+      "id": "b_sea_to_instruments",
+      "fromTheme": "sea",
+      "toTheme": "instruments",
+      "file": "bridges/b_sea_to_instruments.mp3",
+      "ttsText": "海の生き物のお話、楽しかったね！次は、すてきな楽器のお話をしようね！",
+      "displayText": "うみの いきものの おはなし、たのしかったね！ つぎは すてきな がっきの おはなしを しようね！"
+    },
+    {
+      "id": "b_instruments_to_sports",
+      "fromTheme": "instruments",
+      "toTheme": "sports",
+      "file": "bridges/b_instruments_to_sports.mp3",
+      "ttsText": "楽器のお話、音がいっぱいで楽しかったね！次は、元気なスポーツのお話をしようね！",
+      "displayText": "がっきの おはなし、おとが いっぱいで たのしかったね！ つぎは げんきな すぽーつの おはなしを しようね！"
+    },
+    {
+      "id": "b_sports_to_weather",
+      "fromTheme": "sports",
+      "toTheme": "weather",
+      "file": "bridges/b_sports_to_weather.mp3",
+      "ttsText": "スポーツのお話、体がぽかぽかだね！次は、お天気のお話をしようね！",
+      "displayText": "すぽーつの おはなし、からだが ぽかぽかだね！ つぎは おてんきの おはなしを しようね！"
+    },
+    {
+      "id": "b_weather_to_playground",
+      "fromTheme": "weather",
+      "toTheme": "playground",
+      "file": "bridges/b_weather_to_playground.mp3",
+      "ttsText": "お天気のお話、きれいだったね！次は、公園の遊具のお話をしようね！",
+      "displayText": "おてんきの おはなし、きれいだったね！ つぎは こうえんの ゆうぐの おはなしを しようね！"
+    },
+    {
+      "id": "b_playground_to_clothes",
+      "fromTheme": "playground",
+      "toTheme": "clothes",
+      "file": "bridges/b_playground_to_clothes.mp3",
+      "ttsText": "公園のお話、思いっきり遊んだね！次は、かわいいお洋服のお話をしようね！",
+      "displayText": "こうえんの おはなし、おもいっきり あそんだね！ つぎは かわいい おようふくの おはなしを しようね！"
+    },
+    {
+      "id": "b_clothes_to_family",
+      "fromTheme": "clothes",
+      "toTheme": "family",
+      "file": "bridges/b_clothes_to_family.mp3",
+      "ttsText": "お洋服のお話、おしゃれだったね！次は、大好きな家族のお話をしようね！",
+      "displayText": "おようふくの おはなし、おしゃれだったね！ つぎは だいすきな かぞくの おはなしを しようね！"
+    },
+    {
+      "id": "b_family_to_greetings",
+      "fromTheme": "family",
+      "toTheme": "greetings",
+      "file": "bridges/b_family_to_greetings.mp3",
+      "ttsText": "家族のお話、あったかい気持ちになったね！次は、元気なあいさつのお話をしようね！",
+      "displayText": "かぞくの おはなし、あったかい きもちに なったね！ つぎは げんきな あいさつの おはなしを しようね！"
+    },
+    {
+      "id": "b_greetings_to_animals",
+      "fromTheme": "greetings",
+      "toTheme": "animals",
+      "file": "bridges/b_greetings_to_animals.mp3",
+      "ttsText": "あいさつのお話、とっても上手だったね！また動物さんのお話にも遊びにいこうね！",
+      "displayText": "あいさつの おはなし、とっても じょうずだったね！ また どうぶつさんの おはなしにも あそびにいこうね！"
+    }
+  ]
+}

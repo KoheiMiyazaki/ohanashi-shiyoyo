@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aistudio/
+.tmp_audio/
+.tmp_*
+dev-dist/
+bun.lock
+scripts/gen.pid
+scripts/gen.log
+scripts/audio_size_report.json
