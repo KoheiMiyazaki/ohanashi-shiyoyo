@@ -54,8 +54,8 @@
       "id": "q_vehicles_2",
       "themeId": "vehicles",
       "file": "questions/q_vehicles_2.mp3",
-      "ttsText": "がたんごとん、出発進行！どれに乗ってお出かけしようか？",
-      "displayText": "がたんごとん、しゅっぱつしんこう！ どれに のって おでかけしようか？"
+      "ttsText": "がたんごとん、出発進行！どれに乗ってお出かけしようかな？",
+      "displayText": "がたんごとん、しゅっぱつしんこう！ どれに のって おでかけしようかな？"
     },
     {
       "id": "q_vehicles_3",
@@ -132,8 +132,8 @@
       "id": "q_foods_3",
       "themeId": "foods",
       "file": "questions/q_foods_3.mp3",
-      "ttsText": "ふわふわパンやおかず！今日はどれにしようかな？",
-      "displayText": "ふわふわ パンや おかず！ きょうは どれにしようかな？"
+      "ttsText": "ふわふわのパンや、おかず！今日はどれにしようかな？",
+      "displayText": "ふわふわの パンや おかず！ きょうは どれにしようかな？"
     },
     {
       "id": "q_foods_4",
@@ -233,7 +233,7 @@
       "id": "q_insects_2",
       "themeId": "insects",
       "file": "questions/q_insects_2.mp3",
-      "ttsText": "草原やお庭をてくてくぴょん！どれを探してみたいかな？",
+      "ttsText": "くさはらやお庭を、てくてくぴょん！どれを探してみたいかな？",
       "displayText": "くさはらや おにわを てくてく ぴょん！ どれを さがして みたいかな？"
     },
     {
@@ -276,7 +276,7 @@
       "id": "q_sea_3",
       "themeId": "sea",
       "file": "questions/q_sea_3.mp3",
-      "ttsText": "キラキラお魚いっぱい！一緒に泳ぎたいのはどれかな？",
+      "ttsText": "キラキラお魚いっぱい！一緒に泳ぎたいのは、どれかな？",
       "displayText": "キラキラ おさかな いっぱい！ いっしょに およぎたいのは どれかな？"
     },
     {
@@ -362,7 +362,7 @@
       "id": "q_sports_5",
       "themeId": "sports",
       "file": "questions/q_sports_5.mp3",
-      "ttsText": "いっぱい遊んだらぴかぴかだね！どれがうれしいかな？",
+      "ttsText": "いっぱい遊んだら、ぴかぴかだね！どれがうれしいかな？",
       "displayText": "いっぱい あそんだら ぴかぴかだね！ どれが うれしいかな？"
     },
 
@@ -370,7 +370,7 @@
       "id": "q_weather_1",
       "themeId": "weather",
       "file": "questions/q_weather_1.mp3",
-      "ttsText": "今日のお空はどんなお顔かな？どれが好きかな？",
+      "ttsText": "きょうの、お空はどんなお顔かな？どれが好きかな？",
       "displayText": "きょうの おそらは どんな おかおかな？ どれが すきかな？"
     },
     {
@@ -398,7 +398,7 @@
       "id": "q_weather_5",
       "themeId": "weather",
       "file": "questions/q_weather_5.mp3",
-      "ttsText": "朝から晩までいろんなお空！どれを見てみたいかな？",
+      "ttsText": "朝から晩まで、いろんなお空！どれを見てみたいかな？",
       "displayText": "あさから ばんまで いろんな おそら！ どれを みてみたいかな？"
     },
 
@@ -611,19 +611,19 @@
     { "id": "w_doonatsu", "file": "words/w_doonatsu.mp3", "ttsText": "ドーナツ、", "label": "どーなつ" },
     { "id": "w_poppukoon", "file": "words/w_poppukoon.mp3", "ttsText": "ポップコーン、", "label": "ぽっぷこーん" },
 
-    { "id": "w_aka", "file": "words/w_aka.mp3", "ttsText": "赤、", "label": "あか" },
+    { "id": "w_aka", "file": "words/w_aka.mp3", "ttsText": "あか、", "label": "あか" },
     { "id": "w_ao", "file": "words/w_ao.mp3", "ttsText": "青、", "label": "あお" },
-    { "id": "w_kiiro", "file": "words/w_kiiro.mp3", "ttsText": "黄色、", "label": "きいろ" },
+    { "id": "w_kiiro", "file": "words/w_kiiro.mp3", "ttsText": "きいろ、", "label": "きいろ" },
     { "id": "w_midori", "file": "words/w_midori.mp3", "ttsText": "緑、", "label": "みどり" },
     { "id": "w_pinku", "file": "words/w_pinku.mp3", "ttsText": "ピンク、", "label": "ぴんく" },
     { "id": "w_orenji", "file": "words/w_orenji.mp3", "ttsText": "オレンジ、", "label": "おれんじ" },
     { "id": "w_mizuiro", "file": "words/w_mizuiro.mp3", "ttsText": "水色、", "label": "みずいろ" },
     { "id": "w_murasaki", "file": "words/w_murasaki.mp3", "ttsText": "紫、", "label": "むらさき" },
     { "id": "w_shiro", "file": "words/w_shiro.mp3", "ttsText": "白、", "label": "しろ" },
-    { "id": "w_kuro", "file": "words/w_kuro.mp3", "ttsText": "黒、", "label": "くろ" },
+    { "id": "w_kuro", "file": "words/w_kuro.mp3", "ttsText": "くろ、", "label": "くろ" },
     { "id": "w_chairo", "file": "words/w_chairo.mp3", "ttsText": "茶色、", "label": "ちゃいろ" },
     { "id": "w_guree", "file": "words/w_guree.mp3", "ttsText": "グレー、", "label": "ぐれー" },
-    { "id": "w_kiniro", "file": "words/w_kiniro.mp3", "ttsText": "金色、", "label": "きんいろ" },
+    { "id": "w_kiniro", "file": "words/w_kiniro.mp3", "ttsText": "きんいろ、", "label": "きんいろ" },
     { "id": "w_giniro", "file": "words/w_giniro.mp3", "ttsText": "銀色、", "label": "ぎんいろ" },
     { "id": "w_nijiiro", "file": "words/w_nijiiro.mp3", "ttsText": "虹色、", "label": "にじいろ" },
 
@@ -631,13 +631,13 @@
     { "id": "w_chuurippu", "file": "words/w_chuurippu.mp3", "ttsText": "チューリップ、", "label": "ちゅーりっぷ" },
     { "id": "w_tanpopo", "file": "words/w_tanpopo.mp3", "ttsText": "たんぽぽ、", "label": "たんぽぽ" },
     { "id": "w_himawari", "file": "words/w_himawari.mp3", "ttsText": "ひまわり、", "label": "ひまわり" },
-    { "id": "w_kakigoori", "file": "words/w_kakigoori.mp3", "ttsText": "かき氷、", "label": "かきごおり" },
-    { "id": "w_hanabi", "file": "words/w_hanabi.mp3", "ttsText": "花火、", "label": "はなび" },
+    { "id": "w_kakigoori", "file": "words/w_kakigoori.mp3", "ttsText": "かきごおり、", "label": "かきごおり" },
+    { "id": "w_hanabi", "file": "words/w_hanabi.mp3", "ttsText": "はなび、", "label": "はなび" },
     { "id": "w_momiji", "file": "words/w_momiji.mp3", "ttsText": "もみじ、", "label": "もみじ" },
     { "id": "w_donguri", "file": "words/w_donguri.mp3", "ttsText": "どんぐり、", "label": "どんぐり" },
-    { "id": "w_yakiimo", "file": "words/w_yakiimo.mp3", "ttsText": "焼き芋、", "label": "やきいも" },
+    { "id": "w_yakiimo", "file": "words/w_yakiimo.mp3", "ttsText": "やきいも、", "label": "やきいも" },
     { "id": "w_kurisumasu", "file": "words/w_kurisumasu.mp3", "ttsText": "クリスマス、", "label": "くりすます" },
-    { "id": "w_yukidaruma", "file": "words/w_yukidaruma.mp3", "ttsText": "雪だるま、", "label": "ゆきだるま" },
+    { "id": "w_yukidaruma", "file": "words/w_yukidaruma.mp3", "ttsText": "ゆきだるま、", "label": "ゆきだるま" },
     { "id": "w_oshougatsu", "file": "words/w_oshougatsu.mp3", "ttsText": "お正月、", "label": "おしょうがつ" },
     { "id": "w_koinobori", "file": "words/w_koinobori.mp3", "ttsText": "こいのぼり、", "label": "こいのぼり" },
     { "id": "w_tanabata", "file": "words/w_tanabata.mp3", "ttsText": "七夕、", "label": "たなばた" },
@@ -659,7 +659,7 @@
     { "id": "w_kamakiri", "file": "words/w_kamakiri.mp3", "ttsText": "カマキリ、", "label": "かまきり" },
     { "id": "w_mimizu", "file": "words/w_mimizu.mp3", "ttsText": "みみず、", "label": "みみず" },
 
-    { "id": "w_iruka", "file": "words/w_iruka.mp3", "ttsText": "イルカ、", "label": "いるか" },
+    { "id": "w_iruka", "file": "words/w_iruka.mp3", "ttsText": "いるか、", "label": "いるか" },
     { "id": "w_kujira", "file": "words/w_kujira.mp3", "ttsText": "くじら、", "label": "くじら" },
     { "id": "w_same", "file": "words/w_same.mp3", "ttsText": "サメ、", "label": "さめ" },
     { "id": "w_tako", "file": "words/w_tako.mp3", "ttsText": "タコ、", "label": "たこ" },
@@ -680,10 +680,10 @@
     { "id": "w_taiko", "file": "words/w_taiko.mp3", "ttsText": "たいこ、", "label": "たいこ" },
     { "id": "w_marakasu", "file": "words/w_marakasu.mp3", "ttsText": "マラカス、", "label": "まらかす" },
     { "id": "w_suzu", "file": "words/w_suzu.mp3", "ttsText": "すず、", "label": "すず" },
-    { "id": "w_wadaiko", "file": "words/w_wadaiko.mp3", "ttsText": "和太鼓、", "label": "わだいこ" },
+    { "id": "w_wadaiko", "file": "words/w_wadaiko.mp3", "ttsText": "わだいこ、", "label": "わだいこ" },
     { "id": "w_gitaa", "file": "words/w_gitaa.mp3", "ttsText": "ギター、", "label": "ぎたー" },
     { "id": "w_baiorin", "file": "words/w_baiorin.mp3", "ttsText": "バイオリン、", "label": "ばいおりん" },
-    { "id": "w_fue", "file": "words/w_fue.mp3", "ttsText": "笛、", "label": "ふえ" },
+    { "id": "w_fue", "file": "words/w_fue.mp3", "ttsText": "ふえ、", "label": "ふえ" },
     { "id": "w_sakkusu", "file": "words/w_sakkusu.mp3", "ttsText": "サックス、", "label": "さっくす" },
     { "id": "w_akoodeion", "file": "words/w_akoodeion.mp3", "ttsText": "アコーディオン、", "label": "あこーでぃおん" },
     { "id": "w_toraianguru", "file": "words/w_toraianguru.mp3", "ttsText": "トライアングル、", "label": "とらいあんぐる" },
@@ -703,7 +703,7 @@
     { "id": "w_sukeeto", "file": "words/w_sukeeto.mp3", "ttsText": "スケート、", "label": "すけーと" },
     { "id": "w_sukii", "file": "words/w_sukii.mp3", "ttsText": "スキー、", "label": "すきー" },
     { "id": "w_saafin", "file": "words/w_saafin.mp3", "ttsText": "サーフィン、", "label": "さーふぃん" },
-    { "id": "w_booringu", "file": "words/w_booringu.mp3", "ttsText": "ボーリング、", "label": "ぼーりんぐ" },
+    { "id": "w_booringu", "file": "words/w_booringu.mp3", "ttsText": "ボウリング、", "label": "ぼーりんぐ" },
     { "id": "w_gorufu", "file": "words/w_gorufu.mp3", "ttsText": "ゴルフ、", "label": "ごるふ" },
     { "id": "w_kinmedaru", "file": "words/w_kinmedaru.mp3", "ttsText": "金メダル、", "label": "きんめだる" },
 
@@ -713,7 +713,7 @@
     { "id": "w_niji", "file": "words/w_niji.mp3", "ttsText": "虹、", "label": "にじ" },
     { "id": "w_ohisama", "file": "words/w_ohisama.mp3", "ttsText": "お日様、", "label": "おひさま" },
     { "id": "w_kaze", "file": "words/w_kaze.mp3", "ttsText": "風、", "label": "かぜ" },
-    { "id": "w_yuki", "file": "words/w_yuki.mp3", "ttsText": "雪、", "label": "ゆき" },
+    { "id": "w_yuki", "file": "words/w_yuki.mp3", "ttsText": "ゆき、", "label": "ゆき" },
     { "id": "w_yukiasobi", "file": "words/w_yukiasobi.mp3", "ttsText": "雪遊び、", "label": "ゆきあそび" },
     { "id": "w_mizutamari", "file": "words/w_mizutamari.mp3", "ttsText": "水たまり、", "label": "みずたまり" },
     { "id": "w_otsukisama", "file": "words/w_otsukisama.mp3", "ttsText": "お月様、", "label": "おつきさま" },
@@ -728,11 +728,11 @@
     { "id": "w_shabondama", "file": "words/w_shabondama.mp3", "ttsText": "シャボン玉、", "label": "しゃぼんだま" },
     { "id": "w_jangurujimu", "file": "words/w_jangurujimu.mp3", "ttsText": "ジャングルジム、", "label": "じゃんぐるじむ" },
     { "id": "w_shiisoo", "file": "words/w_shiisoo.mp3", "ttsText": "シーソー、", "label": "しーそー" },
-    { "id": "w_noboribou", "file": "words/w_noboribou.mp3", "ttsText": "のぼり棒、", "label": "のぼりぼう" },
+    { "id": "w_noboribou", "file": "words/w_noboribou.mp3", "ttsText": "のぼりぼう、", "label": "のぼりぼう" },
     { "id": "w_fuusen", "file": "words/w_fuusen.mp3", "ttsText": "風船、", "label": "ふうせん" },
     { "id": "w_takoage", "file": "words/w_takoage.mp3", "ttsText": "たこあげ、", "label": "たこあげ" },
     { "id": "w_booru", "file": "words/w_booru.mp3", "ttsText": "ボール、", "label": "ぼーる" },
-    { "id": "w_sanrinsha", "file": "words/w_sanrinsha.mp3", "ttsText": "三輪車、", "label": "さんりんしゃ" },
+    { "id": "w_sanrinsha", "file": "words/w_sanrinsha.mp3", "ttsText": "さんりんしゃ、", "label": "さんりんしゃ" },
     { "id": "w_kikkuboodo", "file": "words/w_kikkuboodo.mp3", "ttsText": "キックボード、", "label": "きっくぼーど" },
     { "id": "w_meriigoorando", "file": "words/w_meriigoorando.mp3", "ttsText": "メリーゴーランド、", "label": "めりーごーらんど" },
     { "id": "w_onigokko", "file": "words/w_onigokko.mp3", "ttsText": "おにごっこ、", "label": "おにごっこ" },
@@ -1010,126 +1010,248 @@
       "mood": "gentle and affectionate"
     }
   ],
-  "bridges": [
+  "bridgeOutros": [
     {
-      "id": "b_animals_to_vehicles",
-      "fromTheme": "animals",
-      "toTheme": "vehicles",
-      "file": "bridges/b_animals_to_vehicles.mp3",
-      "ttsText": "動物さんのお話、とっても楽しかったね！次は、いろんな乗り物のお話をしようね！",
-      "displayText": "どうぶつさんの おはなし、とっても たのしかったね！ つぎは いろんな のりものの おはなしを しようね！"
+      "id": "b_outro_animals",
+      "themeId": "animals",
+      "part": "outro",
+      "file": "bridges/b_outro_animals.mp3",
+      "ttsText": "動物さんのお話、とっても楽しかったね！",
+      "displayText": "どうぶつさんの おはなし、とっても たのしかったね！"
     },
     {
-      "id": "b_vehicles_to_fruits",
-      "fromTheme": "vehicles",
-      "toTheme": "fruits",
-      "file": "bridges/b_vehicles_to_fruits.mp3",
-      "ttsText": "乗り物のお話、わくわくしたね！次は、おいしい果物のお話をしようね！",
-      "displayText": "のりものの おはなし、わくわく したね！ つぎは おいしい くだものの おはなしを しようね！"
+      "id": "b_outro_vehicles",
+      "themeId": "vehicles",
+      "part": "outro",
+      "file": "bridges/b_outro_vehicles.mp3",
+      "ttsText": "乗り物のお話、わくわくしたね！",
+      "displayText": "のりものの おはなし、わくわく したね！"
     },
     {
-      "id": "b_fruits_to_foods",
-      "fromTheme": "fruits",
-      "toTheme": "foods",
-      "file": "bridges/b_fruits_to_foods.mp3",
-      "ttsText": "果物のお話、おいしそうだったね！次は、おいしい食べ物のお話をしようね！",
-      "displayText": "くだものの おはなし、おいしそうだったね！ つぎは おいしい たべものの おはなしを しようね！"
+      "id": "b_outro_fruits",
+      "themeId": "fruits",
+      "part": "outro",
+      "file": "bridges/b_outro_fruits.mp3",
+      "ttsText": "果物のお話、おいしそうだったね！",
+      "displayText": "くだものの おはなし、おいしそうだったね！"
     },
     {
-      "id": "b_foods_to_colors",
-      "fromTheme": "foods",
-      "toTheme": "colors",
-      "file": "bridges/b_foods_to_colors.mp3",
-      "ttsText": "食べ物のお話、お腹がすいちゃったね！次は、きれいな色のお話をしようね！",
-      "displayText": "たべものの おはなし、おなかが すいちゃったね！ つぎは きれいな いろの おはなしを しようね！"
+      "id": "b_outro_foods",
+      "themeId": "foods",
+      "part": "outro",
+      "file": "bridges/b_outro_foods.mp3",
+      "ttsText": "食べ物のお話、お腹がすいちゃったね！",
+      "displayText": "たべものの おはなし、おなかが すいちゃったね！"
     },
     {
-      "id": "b_colors_to_seasons",
-      "fromTheme": "colors",
-      "toTheme": "seasons",
-      "file": "bridges/b_colors_to_seasons.mp3",
-      "ttsText": "いろんな色のお話、素敵だったね！次は、楽しい季節のお話をしようね！",
-      "displayText": "いろんな いろの おはなし、すてきだったね！ つぎは たのしい きせつの おはなしを しようね！"
+      "id": "b_outro_colors",
+      "themeId": "colors",
+      "part": "outro",
+      "file": "bridges/b_outro_colors.mp3",
+      "ttsText": "いろんな いろの おはなし、すてきだったね！",
+      "displayText": "いろんな いろの おはなし、すてきだったね！"
     },
     {
-      "id": "b_seasons_to_insects",
-      "fromTheme": "seasons",
-      "toTheme": "insects",
-      "file": "bridges/b_seasons_to_insects.mp3",
-      "ttsText": "季節のお話、わくわくしたね！次は、いろんな虫さんのお話をしようね！",
-      "displayText": "きせつの おはなし、わくわく したね！ つぎは いろんな むしさんの おはなしを しようね！"
+      "id": "b_outro_seasons",
+      "themeId": "seasons",
+      "part": "outro",
+      "file": "bridges/b_outro_seasons.mp3",
+      "ttsText": "季節のお話、わくわくしたね！",
+      "displayText": "きせつの おはなし、わくわく したね！"
     },
     {
-      "id": "b_insects_to_sea",
-      "fromTheme": "insects",
-      "toTheme": "sea",
-      "file": "bridges/b_insects_to_sea.mp3",
-      "ttsText": "虫さんのお話、おもしろかったね！次は、海の生き物のお話をしようね！",
-      "displayText": "むしさんの おはなし、おもしろかったね！ つぎは うみの いきものの おはなしを しようね！"
+      "id": "b_outro_insects",
+      "themeId": "insects",
+      "part": "outro",
+      "file": "bridges/b_outro_insects.mp3",
+      "ttsText": "虫さんのお話、おもしろかったね！",
+      "displayText": "むしさんの おはなし、おもしろかったね！"
     },
     {
-      "id": "b_sea_to_instruments",
-      "fromTheme": "sea",
-      "toTheme": "instruments",
-      "file": "bridges/b_sea_to_instruments.mp3",
-      "ttsText": "海の生き物のお話、楽しかったね！次は、すてきな楽器のお話をしようね！",
-      "displayText": "うみの いきものの おはなし、たのしかったね！ つぎは すてきな がっきの おはなしを しようね！"
+      "id": "b_outro_sea",
+      "themeId": "sea",
+      "part": "outro",
+      "file": "bridges/b_outro_sea.mp3",
+      "ttsText": "海の生き物のお話、楽しかったね！",
+      "displayText": "うみの いきものの おはなし、たのしかったね！"
     },
     {
-      "id": "b_instruments_to_sports",
-      "fromTheme": "instruments",
-      "toTheme": "sports",
-      "file": "bridges/b_instruments_to_sports.mp3",
-      "ttsText": "楽器のお話、音がいっぱいで楽しかったね！次は、元気なスポーツのお話をしようね！",
-      "displayText": "がっきの おはなし、おとが いっぱいで たのしかったね！ つぎは げんきな すぽーつの おはなしを しようね！"
+      "id": "b_outro_instruments",
+      "themeId": "instruments",
+      "part": "outro",
+      "file": "bridges/b_outro_instruments.mp3",
+      "ttsText": "楽器のお話、音がいっぱいで楽しかったね！",
+      "displayText": "がっきの おはなし、おとが いっぱいで たのしかったね！"
     },
     {
-      "id": "b_sports_to_weather",
-      "fromTheme": "sports",
-      "toTheme": "weather",
-      "file": "bridges/b_sports_to_weather.mp3",
-      "ttsText": "スポーツのお話、体がぽかぽかだね！次は、お天気のお話をしようね！",
-      "displayText": "すぽーつの おはなし、からだが ぽかぽかだね！ つぎは おてんきの おはなしを しようね！"
+      "id": "b_outro_sports",
+      "themeId": "sports",
+      "part": "outro",
+      "file": "bridges/b_outro_sports.mp3",
+      "ttsText": "スポーツのお話、体がぽかぽかだね！",
+      "displayText": "すぽーつの おはなし、からだが ぽかぽかだね！"
     },
     {
-      "id": "b_weather_to_playground",
-      "fromTheme": "weather",
-      "toTheme": "playground",
-      "file": "bridges/b_weather_to_playground.mp3",
-      "ttsText": "お天気のお話、きれいだったね！次は、公園の遊具のお話をしようね！",
-      "displayText": "おてんきの おはなし、きれいだったね！ つぎは こうえんの ゆうぐの おはなしを しようね！"
+      "id": "b_outro_weather",
+      "themeId": "weather",
+      "part": "outro",
+      "file": "bridges/b_outro_weather.mp3",
+      "ttsText": "お天気のお話、きれいだったね！",
+      "displayText": "おてんきの おはなし、きれいだったね！"
     },
     {
-      "id": "b_playground_to_clothes",
-      "fromTheme": "playground",
-      "toTheme": "clothes",
-      "file": "bridges/b_playground_to_clothes.mp3",
-      "ttsText": "公園のお話、思いっきり遊んだね！次は、かわいいお洋服のお話をしようね！",
-      "displayText": "こうえんの おはなし、おもいっきり あそんだね！ つぎは かわいい おようふくの おはなしを しようね！"
+      "id": "b_outro_playground",
+      "themeId": "playground",
+      "part": "outro",
+      "file": "bridges/b_outro_playground.mp3",
+      "ttsText": "公園のお話、思いっきり遊んだね！",
+      "displayText": "こうえんの おはなし、おもいっきり あそんだね！"
     },
     {
-      "id": "b_clothes_to_family",
-      "fromTheme": "clothes",
-      "toTheme": "family",
-      "file": "bridges/b_clothes_to_family.mp3",
-      "ttsText": "お洋服のお話、おしゃれだったね！次は、大好きな家族のお話をしようね！",
-      "displayText": "おようふくの おはなし、おしゃれだったね！ つぎは だいすきな かぞくの おはなしを しようね！"
+      "id": "b_outro_clothes",
+      "themeId": "clothes",
+      "part": "outro",
+      "file": "bridges/b_outro_clothes.mp3",
+      "ttsText": "お洋服のお話、おしゃれだったね！",
+      "displayText": "おようふくの おはなし、おしゃれだったね！"
     },
     {
-      "id": "b_family_to_greetings",
-      "fromTheme": "family",
-      "toTheme": "greetings",
-      "file": "bridges/b_family_to_greetings.mp3",
-      "ttsText": "家族のお話、あったかい気持ちになったね！次は、元気なあいさつのお話をしようね！",
-      "displayText": "かぞくの おはなし、あったかい きもちに なったね！ つぎは げんきな あいさつの おはなしを しようね！"
+      "id": "b_outro_family",
+      "themeId": "family",
+      "part": "outro",
+      "file": "bridges/b_outro_family.mp3",
+      "ttsText": "家族のお話、あったかい気持ちになったね！",
+      "displayText": "かぞくの おはなし、あったかい きもちに なったね！"
     },
     {
-      "id": "b_greetings_to_animals",
-      "fromTheme": "greetings",
-      "toTheme": "animals",
-      "file": "bridges/b_greetings_to_animals.mp3",
-      "ttsText": "あいさつのお話、とっても上手だったね！また動物さんのお話にも遊びにいこうね！",
-      "displayText": "あいさつの おはなし、とっても じょうずだったね！ また どうぶつさんの おはなしにも あそびにいこうね！"
+      "id": "b_outro_greetings",
+      "themeId": "greetings",
+      "part": "outro",
+      "file": "bridges/b_outro_greetings.mp3",
+      "ttsText": "あいさつのお話、とっても上手だったね！",
+      "displayText": "あいさつの おはなし、とっても じょうずだったね！"
+    }
+  ],
+  "bridgeIntros": [
+    {
+      "id": "b_intro_animals",
+      "themeId": "animals",
+      "part": "intro",
+      "file": "bridges/b_intro_animals.mp3",
+      "ttsText": "つぎは、かわいい どうぶつさんの おはなしを しようね！",
+      "displayText": "つぎは、かわいい どうぶつさんの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_vehicles",
+      "themeId": "vehicles",
+      "part": "intro",
+      "file": "bridges/b_intro_vehicles.mp3",
+      "ttsText": "次は、いろんな乗り物のお話をしようね！",
+      "displayText": "つぎは、いろんな のりものの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_fruits",
+      "themeId": "fruits",
+      "part": "intro",
+      "file": "bridges/b_intro_fruits.mp3",
+      "ttsText": "次は、おいしい果物のお話をしようね！",
+      "displayText": "つぎは、おいしい くだものの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_foods",
+      "themeId": "foods",
+      "part": "intro",
+      "file": "bridges/b_intro_foods.mp3",
+      "ttsText": "次は、おいしい食べ物のお話をしようね！",
+      "displayText": "つぎは、おいしい たべものの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_colors",
+      "themeId": "colors",
+      "part": "intro",
+      "file": "bridges/b_intro_colors.mp3",
+      "ttsText": "次は、きれいな色のお話をしようね！",
+      "displayText": "つぎは、きれいな いろの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_seasons",
+      "themeId": "seasons",
+      "part": "intro",
+      "file": "bridges/b_intro_seasons.mp3",
+      "ttsText": "次は、楽しい季節のお話をしようね！",
+      "displayText": "つぎは、たのしい きせつの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_insects",
+      "themeId": "insects",
+      "part": "intro",
+      "file": "bridges/b_intro_insects.mp3",
+      "ttsText": "次は、いろんな虫さんのお話をしようね！",
+      "displayText": "つぎは、いろんな むしさんの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_sea",
+      "themeId": "sea",
+      "part": "intro",
+      "file": "bridges/b_intro_sea.mp3",
+      "ttsText": "次は、海の生き物のお話をしようね！",
+      "displayText": "つぎは、うみの いきものの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_instruments",
+      "themeId": "instruments",
+      "part": "intro",
+      "file": "bridges/b_intro_instruments.mp3",
+      "ttsText": "次は、すてきな楽器のお話をしようね！",
+      "displayText": "つぎは、すてきな がっきの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_sports",
+      "themeId": "sports",
+      "part": "intro",
+      "file": "bridges/b_intro_sports.mp3",
+      "ttsText": "次は、元気なスポーツのお話をしようね！",
+      "displayText": "つぎは、げんきな すぽーつの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_weather",
+      "themeId": "weather",
+      "part": "intro",
+      "file": "bridges/b_intro_weather.mp3",
+      "ttsText": "次は、お天気のお話をしようね！",
+      "displayText": "つぎは、おてんきの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_playground",
+      "themeId": "playground",
+      "part": "intro",
+      "file": "bridges/b_intro_playground.mp3",
+      "ttsText": "次は、公園の遊具のお話をしようね！",
+      "displayText": "つぎは、こうえんの ゆうぐの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_clothes",
+      "themeId": "clothes",
+      "part": "intro",
+      "file": "bridges/b_intro_clothes.mp3",
+      "ttsText": "次は、かわいいお洋服のお話をしようね！",
+      "displayText": "つぎは、かわいい おようふくの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_family",
+      "themeId": "family",
+      "part": "intro",
+      "file": "bridges/b_intro_family.mp3",
+      "ttsText": "次は、大好きな家族のお話をしようね！",
+      "displayText": "つぎは、だいすきな かぞくの おはなしを しようね！"
+    },
+    {
+      "id": "b_intro_greetings",
+      "themeId": "greetings",
+      "part": "intro",
+      "file": "bridges/b_intro_greetings.mp3",
+      "ttsText": "次は、元気なあいさつのお話をしようね！",
+      "displayText": "つぎは、げんきな あいさつの おはなしを しようね！"
     }
   ]
 }

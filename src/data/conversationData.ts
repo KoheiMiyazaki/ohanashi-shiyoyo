@@ -41,6 +41,14 @@ export interface RallyQuestion {
   choices: [ChoiceOption, ChoiceOption, ChoiceOption];
 }
 
+export interface BridgeHalf {
+  id: string;
+  themeId: ThemeId;
+  part: 'outro' | 'intro';
+  audioUrl: string;
+  text: string;
+}
+
 export interface ConversationTheme {
   id: ThemeId;
   title: string;
@@ -49,12 +57,8 @@ export interface ConversationTheme {
   bannerImagePath?: string;
   accentColor: string;
   softSurface: string;
-  nextThemeId: ThemeId;
-  bridgeToNext: {
-    id: string;
-    audioUrl: string;
-    text: string;
-  };
+  bridgeOutro: BridgeHalf;
+  bridgeIntro: BridgeHalf;
   rallies: RallyQuestion[];
 }
 
@@ -90,11 +94,23 @@ const questionMap = new Map(
   ])
 );
 
-const bridgeMap = new Map(
-  voiceManifest.bridges.map((b) => [
-    b.id,
+const bridgeOutroMap = new Map(
+  voiceManifest.bridgeOutros.map((b) => [
+    b.themeId as ThemeId,
     {
       ...b,
+      part: 'outro' as const,
+      audioUrl: `${AUDIO_BASE}${b.file}`,
+    },
+  ])
+);
+
+const bridgeIntroMap = new Map(
+  voiceManifest.bridgeIntros.map((b) => [
+    b.themeId as ThemeId,
+    {
+      ...b,
+      part: 'intro' as const,
       audioUrl: `${AUDIO_BASE}${b.file}`,
     },
   ])
@@ -166,13 +182,29 @@ function makeRally(
   };
 }
 
-function getBridge(bridgeId: string) {
-  const b = bridgeMap.get(bridgeId);
+function getBridgeOutro(themeId: ThemeId): BridgeHalf {
+  const b = bridgeOutroMap.get(themeId);
   if (!b) {
-    throw new Error(`Missing bridge in manifest: ${bridgeId}`);
+    throw new Error(`Missing bridgeOutro in manifest: ${themeId}`);
   }
   return {
     id: b.id,
+    themeId,
+    part: 'outro',
+    audioUrl: b.audioUrl,
+    text: b.displayText,
+  };
+}
+
+function getBridgeIntro(themeId: ThemeId): BridgeHalf {
+  const b = bridgeIntroMap.get(themeId);
+  if (!b) {
+    throw new Error(`Missing bridgeIntro in manifest: ${themeId}`);
+  }
+  return {
+    id: b.id,
+    themeId,
+    part: 'intro',
     audioUrl: b.audioUrl,
     text: b.displayText,
   };
@@ -198,8 +230,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#10B981',
     softSurface: '#ECFDF5',
-    nextThemeId: 'vehicles',
-    bridgeToNext: getBridge('b_animals_to_vehicles'),
+    bridgeOutro: getBridgeOutro('animals'),
+    bridgeIntro: getBridgeIntro('animals'),
     rallies: [
       makeRally('q_animals_1', 'like', [
         makeChoice('w_inu', '🐶', CARD_PALETTE.amber.bg, CARD_PALETTE.amber.border),
@@ -236,8 +268,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#0EA5E9',
     softSurface: '#F0F9FF',
-    nextThemeId: 'fruits',
-    bridgeToNext: getBridge('b_vehicles_to_fruits'),
+    bridgeOutro: getBridgeOutro('vehicles'),
+    bridgeIntro: getBridgeIntro('vehicles'),
     rallies: [
       makeRally('q_vehicles_1', 'ride', [
         makeChoice('w_kuruma', '🚗', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -274,8 +306,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#F43F5E',
     softSurface: '#FFF1F2',
-    nextThemeId: 'foods',
-    bridgeToNext: getBridge('b_fruits_to_foods'),
+    bridgeOutro: getBridgeOutro('fruits'),
+    bridgeIntro: getBridgeIntro('fruits'),
     rallies: [
       makeRally('q_fruits_1', 'eat', [
         makeChoice('w_ringo', '🍎', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -312,8 +344,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#F59E0B',
     softSurface: '#FFFBEB',
-    nextThemeId: 'colors',
-    bridgeToNext: getBridge('b_foods_to_colors'),
+    bridgeOutro: getBridgeOutro('foods'),
+    bridgeIntro: getBridgeIntro('foods'),
     rallies: [
       makeRally('q_foods_1', 'eat', [
         makeChoice('w_onigiri', '🍙', CARD_PALETTE.sky.bg, CARD_PALETTE.sky.border),
@@ -350,8 +382,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#EC4899',
     softSurface: '#FDF2F8',
-    nextThemeId: 'seasons',
-    bridgeToNext: getBridge('b_colors_to_seasons'),
+    bridgeOutro: getBridgeOutro('colors'),
+    bridgeIntro: getBridgeIntro('colors'),
     rallies: [
       makeRally('q_colors_1', 'like', [
         makeChoice('w_aka', '🔴', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -388,8 +420,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#F472B6',
     softSurface: '#FDF2F8',
-    nextThemeId: 'insects',
-    bridgeToNext: getBridge('b_seasons_to_insects'),
+    bridgeOutro: getBridgeOutro('seasons'),
+    bridgeIntro: getBridgeIntro('seasons'),
     rallies: [
       makeRally('q_seasons_1', 'like', [
         makeChoice('w_sakura', '🌸', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -426,8 +458,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#22C55E',
     softSurface: '#F0FDF4',
-    nextThemeId: 'sea',
-    bridgeToNext: getBridge('b_insects_to_sea'),
+    bridgeOutro: getBridgeOutro('insects'),
+    bridgeIntro: getBridgeIntro('insects'),
     rallies: [
       makeRally('q_insects_1', 'like', [
         makeChoice('w_choucho', '🦋', CARD_PALETTE.sky.bg, CARD_PALETTE.sky.border),
@@ -464,8 +496,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#0284C7',
     softSurface: '#F0F9FF',
-    nextThemeId: 'instruments',
-    bridgeToNext: getBridge('b_sea_to_instruments'),
+    bridgeOutro: getBridgeOutro('sea'),
+    bridgeIntro: getBridgeIntro('sea'),
     rallies: [
       makeRally('q_sea_1', 'like', [
         makeChoice('w_iruka', '🐬', CARD_PALETTE.sky.bg, CARD_PALETTE.sky.border),
@@ -502,8 +534,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#8B5CF6',
     softSurface: '#F5F3FF',
-    nextThemeId: 'sports',
-    bridgeToNext: getBridge('b_instruments_to_sports'),
+    bridgeOutro: getBridgeOutro('instruments'),
+    bridgeIntro: getBridgeIntro('instruments'),
     rallies: [
       makeRally('q_instruments_1', 'play', [
         makeChoice('w_piano', '🎹', CARD_PALETTE.sky.bg, CARD_PALETTE.sky.border),
@@ -540,8 +572,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#EA580C',
     softSurface: '#FFF7ED',
-    nextThemeId: 'weather',
-    bridgeToNext: getBridge('b_sports_to_weather'),
+    bridgeOutro: getBridgeOutro('sports'),
+    bridgeIntro: getBridgeIntro('sports'),
     rallies: [
       makeRally('q_sports_1', 'play', [
         makeChoice('w_sakkaa', '⚽', CARD_PALETTE.emerald.bg, CARD_PALETTE.emerald.border),
@@ -578,8 +610,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#EAB308',
     softSurface: '#FEFCE8',
-    nextThemeId: 'playground',
-    bridgeToNext: getBridge('b_weather_to_playground'),
+    bridgeOutro: getBridgeOutro('weather'),
+    bridgeIntro: getBridgeIntro('weather'),
     rallies: [
       makeRally('q_weather_1', 'like', [
         makeChoice('w_hare', '☀️', CARD_PALETTE.amber.bg, CARD_PALETTE.amber.border),
@@ -616,8 +648,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#14B8A6',
     softSurface: '#F0FDFA',
-    nextThemeId: 'clothes',
-    bridgeToNext: getBridge('b_playground_to_clothes'),
+    bridgeOutro: getBridgeOutro('playground'),
+    bridgeIntro: getBridgeIntro('playground'),
     rallies: [
       makeRally('q_playground_1', 'play', [
         makeChoice('w_suberidai', '🛝', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -654,8 +686,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#6366F1',
     softSurface: '#EEF2FF',
-    nextThemeId: 'family',
-    bridgeToNext: getBridge('b_clothes_to_family'),
+    bridgeOutro: getBridgeOutro('clothes'),
+    bridgeIntro: getBridgeIntro('clothes'),
     rallies: [
       makeRally('q_clothes_1', 'wear', [
         makeChoice('w_tiishatsu', '👕', CARD_PALETTE.sky.bg, CARD_PALETTE.sky.border),
@@ -692,8 +724,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#F97316',
     softSurface: '#FFF7ED',
-    nextThemeId: 'greetings',
-    bridgeToNext: getBridge('b_family_to_greetings'),
+    bridgeOutro: getBridgeOutro('family'),
+    bridgeIntro: getBridgeIntro('family'),
     rallies: [
       makeRally('q_family_1', 'like', [
         makeChoice('w_mama', '👩', CARD_PALETTE.rose.bg, CARD_PALETTE.rose.border),
@@ -730,8 +762,8 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
     bannerImagePath: undefined,
     accentColor: '#10B981',
     softSurface: '#ECFDF5',
-    nextThemeId: 'animals',
-    bridgeToNext: getBridge('b_greetings_to_animals'),
+    bridgeOutro: getBridgeOutro('greetings'),
+    bridgeIntro: getBridgeIntro('greetings'),
     rallies: [
       makeRally('q_greetings_1', 'greet', [
         makeChoice('w_ohayou', '🌞', CARD_PALETTE.amber.bg, CARD_PALETTE.amber.border),
@@ -762,10 +794,26 @@ export const CONVERSATION_THEMES: ConversationTheme[] = [
   },
 ];
 
+export const ALL_BRIDGE_INTRO_URLS: string[] = CONVERSATION_THEMES.map(
+  (t) => t.bridgeIntro.audioUrl
+);
+
+export function pickRandomNextTheme(
+  currentThemeId: ThemeId,
+  recentThemeIds: ThemeId[] = []
+): ConversationTheme {
+  const nonCurrent = CONVERSATION_THEMES.filter((t) => t.id !== currentThemeId);
+  const recentSet = new Set(recentThemeIds.slice(-3));
+  const freshPool = nonCurrent.filter((t) => !recentSet.has(t.id));
+  const pool = freshPool.length > 0 ? freshPool : nonCurrent;
+  return pool[Math.floor(Math.random() * pool.length)] ?? CONVERSATION_THEMES[0];
+}
+
 export function getAllAudioUrlsForTheme(theme: ConversationTheme): string[] {
   const urls = new Set<string>();
   urls.add(INTRO_GREETING.audioUrl);
-  urls.add(theme.bridgeToNext.audioUrl);
+  urls.add(theme.bridgeOutro.audioUrl);
+  urls.add(theme.bridgeIntro.audioUrl);
   for (const rally of theme.rallies) {
     urls.add(rally.questionAudioUrl);
     for (const c of rally.choices) {
@@ -779,3 +827,139 @@ export function getAllAudioUrlsForTheme(theme: ConversationTheme): string[] {
   }
   return Array.from(urls);
 }
+
+export type AudioDebugCategory = 'questions' | 'words' | 'reactions' | 'bridges' | 'intro';
+
+export interface AudioDebugEntry {
+  id: string;
+  category: AudioDebugCategory;
+  file: string;
+  audioUrl: string;
+  displayText: string;
+  ttsText: string;
+  themeId?: ThemeId;
+  themeTitle?: string;
+  themeEmoji?: string;
+  rallyNumber?: number;
+  reactionSetId?: ReactionSetId;
+  patternLabel?: 'A' | 'B' | 'C' | 'D';
+  bridgePart?: 'outro' | 'intro';
+  emoji?: string;
+}
+
+const rawTtsMap = new Map<string, { ttsText: string; file: string }>();
+for (const x of [
+  ...voiceManifest.intro,
+  ...voiceManifest.questions,
+  ...voiceManifest.words,
+  ...voiceManifest.reactions,
+  ...voiceManifest.bridgeOutros,
+  ...voiceManifest.bridgeIntros,
+]) {
+  rawTtsMap.set(x.id, { ttsText: x.ttsText, file: x.file });
+}
+
+export function getAudioDebugEntries(): AudioDebugEntry[] {
+  const entries: AudioDebugEntry[] = [];
+
+  // 1. Intro
+  const introMeta = rawTtsMap.get(INTRO_GREETING.id);
+  entries.push({
+    id: INTRO_GREETING.id,
+    category: 'intro',
+    file: introMeta?.file ?? 'intro/intro_welcome.mp3',
+    audioUrl: INTRO_GREETING.audioUrl,
+    displayText: INTRO_GREETING.text,
+    ttsText: introMeta?.ttsText ?? INTRO_GREETING.text,
+    emoji: '👋',
+  });
+
+  // 2. Questions, Words, Bridge Outros/Intros grouped by Theme & Rally order
+  for (const theme of CONVERSATION_THEMES) {
+    theme.rallies.forEach((rally, rIdx) => {
+      const rallyNumber = rIdx + 1;
+      const qMeta = rawTtsMap.get(rally.id);
+      entries.push({
+        id: rally.id,
+        category: 'questions',
+        file: qMeta?.file ?? `questions/${rally.id}.mp3`,
+        audioUrl: rally.questionAudioUrl,
+        displayText: rally.questionText,
+        ttsText: qMeta?.ttsText ?? rally.questionText,
+        themeId: theme.id,
+        themeTitle: theme.title,
+        themeEmoji: theme.emoji,
+        rallyNumber,
+        reactionSetId: rally.reactionSetId,
+        emoji: theme.emoji,
+      });
+
+      for (const choice of rally.choices) {
+        const wMeta = rawTtsMap.get(choice.wordId);
+        entries.push({
+          id: choice.wordId,
+          category: 'words',
+          file: wMeta?.file ?? `words/${choice.wordId}.mp3`,
+          audioUrl: choice.audioUrl,
+          displayText: choice.label,
+          ttsText: wMeta?.ttsText ?? choice.label,
+          themeId: theme.id,
+          themeTitle: theme.title,
+          themeEmoji: theme.emoji,
+          rallyNumber,
+          reactionSetId: rally.reactionSetId,
+          emoji: choice.emoji,
+        });
+      }
+    });
+
+    const outroMeta = rawTtsMap.get(theme.bridgeOutro.id);
+    entries.push({
+      id: theme.bridgeOutro.id,
+      category: 'bridges',
+      file: outroMeta?.file ?? `bridges/${theme.bridgeOutro.id}.mp3`,
+      audioUrl: theme.bridgeOutro.audioUrl,
+      displayText: `[上の句] ${theme.bridgeOutro.text}`,
+      ttsText: outroMeta?.ttsText ?? theme.bridgeOutro.text,
+      themeId: theme.id,
+      themeTitle: theme.title,
+      themeEmoji: theme.emoji,
+      bridgePart: 'outro',
+      emoji: theme.emoji,
+    });
+
+    const introMeta = rawTtsMap.get(theme.bridgeIntro.id);
+    entries.push({
+      id: theme.bridgeIntro.id,
+      category: 'bridges',
+      file: introMeta?.file ?? `bridges/${theme.bridgeIntro.id}.mp3`,
+      audioUrl: theme.bridgeIntro.audioUrl,
+      displayText: `[下の句] ${theme.bridgeIntro.text}`,
+      ttsText: introMeta?.ttsText ?? theme.bridgeIntro.text,
+      themeId: theme.id,
+      themeTitle: theme.title,
+      themeEmoji: theme.emoji,
+      bridgePart: 'intro',
+      emoji: theme.emoji,
+    });
+  }
+
+  // 3. Reactions
+  for (const r of REACTION_PATTERNS) {
+    const rMeta = rawTtsMap.get(r.id);
+    entries.push({
+      id: r.id,
+      category: 'reactions',
+      file: rMeta?.file ?? `reactions/${r.id}.mp3`,
+      audioUrl: r.audioUrl,
+      displayText: r.displaySuffix.replace(/^！\s*/, ''),
+      ttsText: rMeta?.ttsText ?? r.displaySuffix,
+      reactionSetId: r.setId,
+      patternLabel: r.patternLabel,
+      emoji: '💬',
+    });
+  }
+
+  return entries;
+}
+

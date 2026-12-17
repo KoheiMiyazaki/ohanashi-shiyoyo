@@ -14,9 +14,9 @@ interface ActivePlayback {
   cancelled: boolean;
 }
 
-const PCM_SILENCE_THRESHOLD = 0.004; // ≈ -48 dB
-const HEAD_SAFETY_SEC = 0.004; // 4ms safety margin so consonant attacks aren't clipped
-const TAIL_SAFETY_SEC = 0.008; // 8ms safety margin for natural decay
+const PCM_SILENCE_THRESHOLD = 0.002; // ≈ -54 dB (preserves soft vowel attacks and trailing morae)
+const HEAD_SAFETY_SEC = 0.008; // 8ms safety margin so consonant/vowel attacks aren't clipped
+const TAIL_SAFETY_SEC = 0.025; // 25ms safety margin for natural syllable decay
 
 /**
  * 選択肢音声と返事セリフ音声の間の待機時間（秒）のデフォルト閾値
@@ -26,12 +26,29 @@ export const DEFAULT_REACTION_GAP_SEC = 0.5;
 export const MIN_REACTION_GAP_SEC = 0.0;
 export const MAX_REACTION_GAP_SEC = 1.5;
 
+/**
+ * ブリッジ音声の上の句（話題の振り返り）と下の句（次の話題への導入）の間の標準間合い（秒）
+ */
+export const DEFAULT_BRIDGE_GAP_SEC = 0.5;
+
+/**
+ * 幼児の聞き取りやすさに合わせた音声再生速度設定（倍率）
+ */
+export const DEFAULT_PLAYBACK_RATE = 1.0;
+export const MIN_PLAYBACK_RATE = 0.7;
+export const MAX_PLAYBACK_RATE = 1.3;
+
 // Playback gain & safety limiter tuned for mobile/tablet speakers
 const MASTER_OUTPUT_GAIN = 1.25;
 
 function clampReactionGapSec(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_REACTION_GAP_SEC;
   return Math.round(Math.min(MAX_REACTION_GAP_SEC, Math.max(MIN_REACTION_GAP_SEC, value)) * 100) / 100;
+}
+
+function clampPlaybackRate(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_PLAYBACK_RATE;
+  return Math.round(Math.min(MAX_PLAYBACK_RATE, Math.max(MIN_PLAYBACK_RATE, value)) * 100) / 100;
 }
 
 class SeamlessAudioEngine {
@@ -42,6 +59,7 @@ class SeamlessAudioEngine {
   private freqBuffer: Uint8Array<ArrayBuffer> | null = null;
   private isWebKitUnlocked = false;
   private reactionGapSec = DEFAULT_REACTION_GAP_SEC;
+  private playbackRate = DEFAULT_PLAYBACK_RATE;
 
   private cache = new Map<string, TrimmedBufferEntry>();
   private inflight = new Map<string, Promise<TrimmedBufferEntry>>();
@@ -54,6 +72,15 @@ class SeamlessAudioEngine {
   public setReactionGapSec(sec: number): number {
     this.reactionGapSec = clampReactionGapSec(sec);
     return this.reactionGapSec;
+  }
+
+  public getPlaybackRate(): number {
+    return this.playbackRate;
+  }
+
+  public setPlaybackRate(rate: number): number {
+    this.playbackRate = clampPlaybackRate(rate);
+    return this.playbackRate;
   }
 
   private ensureContext(): AudioContext {
@@ -210,7 +237,7 @@ class SeamlessAudioEngine {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'ja-JP';
         utter.pitch = 1.25;
-        utter.rate = 0.95;
+        utter.rate = Math.min(1.6, Math.max(0.6, 0.95 * this.playbackRate));
 
         let done = false;
         const finish = () => {
@@ -297,6 +324,8 @@ class SeamlessAudioEngine {
     };
     this.currentPlayback = playback;
 
+    const rate = this.playbackRate;
+    const scaledDur = entry.effectiveDurationSec / rate;
     const now = ctx.currentTime + 0.015;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0, now);
@@ -305,6 +334,7 @@ class SeamlessAudioEngine {
 
     const src = ctx.createBufferSource();
     src.buffer = entry.buffer;
+    src.playbackRate.value = rate;
     src.connect(gain);
     src.start(now, entry.trimStartSec, entry.effectiveDurationSec);
 
@@ -317,50 +347,40 @@ class SeamlessAudioEngine {
           this.currentPlayback = null;
         }
         resolve();
-      }, Math.ceil((entry.effectiveDurationSec + 0.05) * 1000));
+      }, Math.ceil((scaledDur + 0.05) * 1000));
       playback.timers.push(timerId);
     });
   }
 
-  /**
-   * Seamless Stitcher with configurable gap threshold (`reactionGapSec`, default 0.5s):
-   * Schedules [wordAudio] -> (gapSec) -> [reactionPhraseAudio] on Web Audio hardware clock.
-   * Uses Promise.allSettled so a single file failure never suppresses the companion clip.
-   */
-  public async playStitchedReaction(
-    wordUrl: string,
-    reactionUrl: string,
-    _joinMode: ReactionJoinMode,
-    options?: {
-      gapSec?: number;
-      wordFallbackText?: string;
-      reactionFallbackText?: string;
-    }
+  private async playStitchedPair(
+    firstUrl: string,
+    secondUrl: string,
+    rawGapSec: number,
+    firstFallbackText?: string,
+    secondFallbackText?: string
   ): Promise<{ totalDurationMs: number; usedFallback: boolean }> {
     this.stopAll();
     await this.unlock();
 
-    const [wordRes, reactRes] = await Promise.allSettled([
-      this.loadAudio(wordUrl),
-      this.loadAudio(reactionUrl),
+    const [firstRes, secondRes] = await Promise.allSettled([
+      this.loadAudio(firstUrl),
+      this.loadAudio(secondUrl),
     ]);
 
-    const wordEntry = wordRes.status === 'fulfilled' ? wordRes.value : null;
-    const reactEntry = reactRes.status === 'fulfilled' ? reactRes.value : null;
-    const gapSec = clampReactionGapSec(options?.gapSec ?? this.reactionGapSec);
+    const firstEntry = firstRes.status === 'fulfilled' ? firstRes.value : null;
+    const secondEntry = secondRes.status === 'fulfilled' ? secondRes.value : null;
+    const gapSec = clampReactionGapSec(rawGapSec);
 
-    if (wordRes.status === 'rejected') {
-      console.error('Word audio failed to load:', wordRes.reason);
+    if (firstRes.status === 'rejected') {
+      console.error('First stitched audio failed to load:', firstRes.reason);
     }
-    if (reactRes.status === 'rejected') {
-      console.error('Reaction audio failed to load:', reactRes.reason);
+    if (secondRes.status === 'rejected') {
+      console.error('Second stitched audio failed to load:', secondRes.reason);
     }
 
     // Both failed -> full fallback
-    if (!wordEntry && !reactEntry) {
-      const fullText = [options?.wordFallbackText, options?.reactionFallbackText]
-        .filter(Boolean)
-        .join(' ');
+    if (!firstEntry && !secondEntry) {
+      const fullText = [firstFallbackText, secondFallbackText].filter(Boolean).join(' ');
       const tStart = performance.now();
       await this.speakFallback(fullText);
       return { totalDurationMs: Math.max(1500, Math.ceil(performance.now() - tStart)), usedFallback: true };
@@ -382,30 +402,34 @@ class SeamlessAudioEngine {
     };
     this.currentPlayback = playback;
 
-    // Only reaction succeeded (word failed)
-    if (!wordEntry && reactEntry) {
-      if (options?.wordFallbackText) {
-        await this.speakFallback(options.wordFallbackText);
+    const rate = this.playbackRate;
+
+    // Only second clip succeeded
+    if (!firstEntry && secondEntry) {
+      if (firstFallbackText) {
+        await this.speakFallback(firstFallbackText);
         if (playback.cancelled) return { totalDurationMs: 0, usedFallback: true };
         if (gapSec > 0) {
           await new Promise((r) => window.setTimeout(r, Math.round(gapSec * 1000)));
         }
         if (playback.cancelled) return { totalDurationMs: 0, usedFallback: true };
       }
-      const reactDur = reactEntry.effectiveDurationSec;
+      const secondDur = secondEntry.effectiveDurationSec;
+      const secondScaledDur = secondDur / rate;
       const tStart = ctx.currentTime + 0.015;
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0, tStart);
       gain.gain.linearRampToValueAtTime(1, tStart + 0.005);
       gain.connect(this.masterGain);
       const src = ctx.createBufferSource();
-      src.buffer = reactEntry.buffer;
+      src.buffer = secondEntry.buffer;
+      src.playbackRate.value = rate;
       src.connect(gain);
-      src.start(tStart, reactEntry.trimStartSec, reactDur);
+      src.start(tStart, secondEntry.trimStartSec, secondDur);
       playback.sources.push(src);
       playback.gains.push(gain);
 
-      const ms = Math.ceil((reactDur + 0.05) * 1000);
+      const ms = Math.ceil((secondScaledDur + 0.05) * 1000);
       await new Promise<void>((resolve) => {
         const id = window.setTimeout(() => {
           if (!playback.cancelled && this.currentPlayback === playback) {
@@ -418,35 +442,37 @@ class SeamlessAudioEngine {
       return { totalDurationMs: ms, usedFallback: true };
     }
 
-    // Word succeeded
+    // First clip succeeded
     const t0 = ctx.currentTime + 0.012;
-    const wordDur = wordEntry!.effectiveDurationSec;
-    const wordEnd = t0 + wordDur;
+    const firstDur = firstEntry!.effectiveDurationSec;
+    const firstScaledDur = firstDur / rate;
+    const firstEnd = t0 + firstScaledDur;
 
-    const wordGain = ctx.createGain();
-    wordGain.gain.setValueAtTime(0, t0);
-    wordGain.gain.linearRampToValueAtTime(1, t0 + 0.005);
-    const wordFadeStart = Math.max(t0 + 0.02, wordEnd - 0.01);
-    wordGain.gain.setValueAtTime(1, wordFadeStart);
-    wordGain.gain.linearRampToValueAtTime(0, wordEnd);
-    wordGain.connect(this.masterGain);
+    const firstGain = ctx.createGain();
+    firstGain.gain.setValueAtTime(0, t0);
+    firstGain.gain.linearRampToValueAtTime(1, t0 + 0.005);
+    const firstFadeStart = Math.max(t0 + 0.02, firstEnd - 0.012);
+    firstGain.gain.setValueAtTime(1, firstFadeStart);
+    firstGain.gain.linearRampToValueAtTime(0, firstEnd);
+    firstGain.connect(this.masterGain);
 
-    const wordSrc = ctx.createBufferSource();
-    wordSrc.buffer = wordEntry!.buffer;
-    wordSrc.connect(wordGain);
-    wordSrc.start(t0, wordEntry!.trimStartSec, wordDur);
-    playback.sources.push(wordSrc);
-    playback.gains.push(wordGain);
+    const firstSrc = ctx.createBufferSource();
+    firstSrc.buffer = firstEntry!.buffer;
+    firstSrc.playbackRate.value = rate;
+    firstSrc.connect(firstGain);
+    firstSrc.start(t0, firstEntry!.trimStartSec, firstDur);
+    playback.sources.push(firstSrc);
+    playback.gains.push(firstGain);
 
-    // Only word succeeded (reaction failed) -> play word, wait gapSec, then fallback speech
-    if (!reactEntry) {
-      const waitMs = Math.ceil((wordDur + gapSec) * 1000);
+    // Only first clip succeeded -> play first, wait gapSec, then fallback speech
+    if (!secondEntry) {
+      const waitMs = Math.ceil((firstScaledDur + gapSec) * 1000);
       await new Promise<void>((resolve) => {
         const id = window.setTimeout(resolve, waitMs);
         playback.timers.push(id);
       });
-      if (!playback.cancelled && options?.reactionFallbackText) {
-        await this.speakFallback(options.reactionFallbackText);
+      if (!playback.cancelled && secondFallbackText) {
+        await this.speakFallback(secondFallbackText);
       }
       if (!playback.cancelled && this.currentPlayback === playback) {
         this.currentPlayback = null;
@@ -454,24 +480,26 @@ class SeamlessAudioEngine {
       return { totalDurationMs: waitMs + 1400, usedFallback: true };
     }
 
-    // Standard path: both word & reaction loaded -> schedule with exact gapSec
-    const t1 = wordEnd + gapSec;
-    const reactDur = reactEntry.effectiveDurationSec;
+    // Standard path: both clips loaded -> schedule with exact gapSec
+    const t1 = firstEnd + gapSec;
+    const secondDur = secondEntry.effectiveDurationSec;
+    const secondScaledDur = secondDur / rate;
 
-    const reactGain = ctx.createGain();
-    reactGain.gain.setValueAtTime(0, t1);
-    reactGain.gain.linearRampToValueAtTime(1, t1 + 0.005);
-    reactGain.connect(this.masterGain);
+    const secondGain = ctx.createGain();
+    secondGain.gain.setValueAtTime(0, t1);
+    secondGain.gain.linearRampToValueAtTime(1, t1 + 0.005);
+    secondGain.connect(this.masterGain);
 
-    const reactSrc = ctx.createBufferSource();
-    reactSrc.buffer = reactEntry.buffer;
-    reactSrc.connect(reactGain);
-    reactSrc.start(t1, reactEntry.trimStartSec, reactDur);
+    const secondSrc = ctx.createBufferSource();
+    secondSrc.buffer = secondEntry.buffer;
+    secondSrc.playbackRate.value = rate;
+    secondSrc.connect(secondGain);
+    secondSrc.start(t1, secondEntry.trimStartSec, secondDur);
 
-    playback.sources.push(reactSrc);
-    playback.gains.push(reactGain);
+    playback.sources.push(secondSrc);
+    playback.gains.push(secondGain);
 
-    const totalSec = t1 + reactDur - ctx.currentTime;
+    const totalSec = t1 + secondScaledDur - ctx.currentTime;
     const totalDurationMs = Math.max(200, Math.ceil(totalSec * 1000));
 
     await new Promise<void>((resolve) => {
@@ -485,6 +513,51 @@ class SeamlessAudioEngine {
     });
 
     return { totalDurationMs, usedFallback: false };
+  }
+
+  /**
+   * Seamless Stitcher with configurable gap threshold (`reactionGapSec`, default 0.5s):
+   * Schedules [wordAudio] -> (gapSec) -> [reactionPhraseAudio] on Web Audio hardware clock.
+   */
+  public async playStitchedReaction(
+    wordUrl: string,
+    reactionUrl: string,
+    _joinMode: ReactionJoinMode,
+    options?: {
+      gapSec?: number;
+      wordFallbackText?: string;
+      reactionFallbackText?: string;
+    }
+  ): Promise<{ totalDurationMs: number; usedFallback: boolean }> {
+    return this.playStitchedPair(
+      wordUrl,
+      reactionUrl,
+      options?.gapSec ?? this.reactionGapSec,
+      options?.wordFallbackText,
+      options?.reactionFallbackText
+    );
+  }
+
+  /**
+   * Seamless Bridge Stitcher (default 0.5s gap):
+   * Schedules [outroAudio (上の句)] -> (0.5s) -> [introAudio (下の句)] on Web Audio hardware clock.
+   */
+  public async playBridgePair(
+    outroUrl: string,
+    introUrl: string,
+    options?: {
+      gapSec?: number;
+      outroFallbackText?: string;
+      introFallbackText?: string;
+    }
+  ): Promise<{ totalDurationMs: number; usedFallback: boolean }> {
+    return this.playStitchedPair(
+      outroUrl,
+      introUrl,
+      options?.gapSec ?? DEFAULT_BRIDGE_GAP_SEC,
+      options?.outroFallbackText,
+      options?.introFallbackText
+    );
   }
 
   /**
