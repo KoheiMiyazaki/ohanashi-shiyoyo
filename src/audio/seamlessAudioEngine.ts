@@ -32,14 +32,15 @@ export const MAX_REACTION_GAP_SEC = 1.5;
 export const DEFAULT_BRIDGE_GAP_SEC = 0.5;
 
 /**
- * 幼児の聞き取りやすさに合わせた音声再生速度設定（倍率）
+ * 幼児の聞き取りやすさに合わせた音声再生速度設定（倍率・音程維持WSOLA方式）
  */
 export const DEFAULT_PLAYBACK_RATE = 1.0;
 export const MIN_PLAYBACK_RATE = 0.7;
-export const MAX_PLAYBACK_RATE = 1.3;
+export const MAX_PLAYBACK_RATE = 1.5;
 
 // Playback gain & safety limiter tuned for mobile/tablet speakers
 const MASTER_OUTPUT_GAIN = 1.25;
+const MAX_STRETCHED_CACHE_ENTRIES = 96;
 
 function clampReactionGapSec(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_REACTION_GAP_SEC;
@@ -49,6 +50,148 @@ function clampReactionGapSec(value: number): number {
 function clampPlaybackRate(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_PLAYBACK_RATE;
   return Math.round(Math.min(MAX_PLAYBACK_RATE, Math.max(MIN_PLAYBACK_RATE, value)) * 100) / 100;
+}
+
+/**
+ * Pitch-preserving WSOLA (Waveform Similarity Overlap-Add) time-stretcher.
+ * Keeps Hinata-sensei's vocal pitch and formants unchanged while scaling speech duration by 1 / rate.
+ */
+function timeStretchBufferWSOLA(
+  ctx: AudioContext,
+  entry: TrimmedBufferEntry,
+  rate: number
+): TrimmedBufferEntry {
+  const srcBuf = entry.buffer;
+  const sr = srcBuf.sampleRate;
+  const numChannels = srcBuf.numberOfChannels;
+  const startSample = Math.max(0, Math.floor(entry.trimStartSec * sr));
+  const endSample = Math.min(srcBuf.length, Math.ceil(entry.trimEndSec * sr));
+  const inLen = endSample - startSample;
+
+  const synthHop = Math.max(64, Math.round(sr * 0.014)); // 14ms hop
+  const winLen = synthHop * 2; // 28ms periodic Hann window -> exact 50% COLA
+  if (inLen <= winLen + 16) {
+    return entry;
+  }
+
+  const searchRadius = Math.max(32, Math.round(sr * 0.010)); // ±10ms pitch-period search
+  const stride = Math.max(1, Math.floor(sr / 8000));
+  const coarseStep = Math.max(1, Math.floor(sr / 12000));
+
+  const win = new Float32Array(winLen);
+  for (let i = 0; i < winLen; i++) {
+    win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / winLen));
+  }
+
+  const outLen = Math.max(winLen, Math.round(inLen / rate));
+  const refInput = srcBuf.getChannelData(0).subarray(startSample, endSample);
+  const channelsIn: Float32Array[] = [refInput];
+  const channelsOut: Float32Array[] = [new Float32Array(outLen)];
+  for (let ch = 1; ch < numChannels; ch++) {
+    channelsIn.push(srcBuf.getChannelData(ch).subarray(startSample, endSample));
+    channelsOut.push(new Float32Array(outLen));
+  }
+  const normBuf = new Float32Array(outLen);
+
+  // Copy initial frame
+  const firstCopy = Math.min(winLen, inLen, outLen);
+  for (let i = 0; i < firstCopy; i++) {
+    const w = win[i];
+    for (let ch = 0; ch < numChannels; ch++) {
+      channelsOut[ch][i] += channelsIn[ch][i] * w;
+    }
+    normBuf[i] += w;
+  }
+
+  let prevInStart = 0;
+  const loopLimit = outLen - Math.floor(synthHop / 2);
+  for (let outPos = synthHop; outPos < loopLimit; outPos += synthHop) {
+    const natStart = prevInStart + synthHop;
+    const nomStart = Math.round(outPos * rate);
+    const minDelta = Math.max(-searchRadius, -nomStart);
+    const maxDelta = Math.min(searchRadius, inLen - winLen - nomStart);
+
+    let bestStart = Math.max(0, Math.min(inLen - winLen, nomStart));
+    if (natStart + synthHop <= inLen && maxDelta >= minDelta) {
+      let natEnergy = 1e-9;
+      for (let k = 0; k < synthHop; k += stride) {
+        const v = refInput[natStart + k];
+        natEnergy += v * v;
+      }
+
+      const evalCand = (cand: number): number => {
+        let dot = 0;
+        let candEnergy = 1e-9;
+        for (let k = 0; k < synthHop; k += stride) {
+          const a = refInput[natStart + k];
+          const b = refInput[cand + k];
+          dot += a * b;
+          candEnergy += b * b;
+        }
+        return dot / Math.sqrt(natEnergy * candEnergy);
+      };
+
+      let bestD = minDelta;
+      let bestScore = -2;
+      for (let d = minDelta; d <= maxDelta; d += coarseStep) {
+        const s = evalCand(nomStart + d);
+        if (s > bestScore) {
+          bestScore = s;
+          bestD = d;
+        }
+      }
+      if (coarseStep > 1) {
+        const fMin = Math.max(minDelta, bestD - coarseStep);
+        const fMax = Math.min(maxDelta, bestD + coarseStep);
+        for (let d = fMin; d <= fMax; d++) {
+          const s = evalCand(nomStart + d);
+          if (s > bestScore) {
+            bestScore = s;
+            bestD = d;
+          }
+        }
+      }
+      bestStart = Math.max(0, Math.min(inLen - winLen, nomStart + bestD));
+    }
+
+    const avail = Math.min(winLen, inLen - bestStart, outLen - outPos);
+    for (let i = 0; i < avail; i++) {
+      const w = win[i];
+      for (let ch = 0; ch < numChannels; ch++) {
+        channelsOut[ch][outPos + i] += channelsIn[ch][bestStart + i] * w;
+      }
+      normBuf[outPos + i] += w;
+    }
+    prevInStart = bestStart;
+  }
+
+  // Normalize COLA sum and apply smooth 4ms edge fades
+  const fadeSamples = Math.min(Math.round(sr * 0.004), Math.floor(outLen / 4));
+  for (let i = 0; i < outLen; i++) {
+    const invNorm = normBuf[i] > 1e-4 ? 1 / normBuf[i] : 0;
+    let edgeGain = 1;
+    if (i < fadeSamples) {
+      edgeGain = i / fadeSamples;
+    } else if (i >= outLen - fadeSamples) {
+      edgeGain = (outLen - 1 - i) / fadeSamples;
+    }
+    const scale = invNorm * edgeGain;
+    for (let ch = 0; ch < numChannels; ch++) {
+      channelsOut[ch][i] *= scale;
+    }
+  }
+
+  const outBuf = ctx.createBuffer(numChannels, outLen, sr);
+  for (let ch = 0; ch < numChannels; ch++) {
+    outBuf.getChannelData(ch).set(channelsOut[ch]);
+  }
+
+  return {
+    buffer: outBuf,
+    trimStartSec: 0,
+    trimEndSec: outBuf.duration,
+    effectiveDurationSec: outBuf.duration,
+  };
 }
 
 class SeamlessAudioEngine {
@@ -62,6 +205,7 @@ class SeamlessAudioEngine {
   private playbackRate = DEFAULT_PLAYBACK_RATE;
 
   private cache = new Map<string, TrimmedBufferEntry>();
+  private stretchedCache = new Map<string, TrimmedBufferEntry>();
   private inflight = new Map<string, Promise<TrimmedBufferEntry>>();
   private currentPlayback: ActivePlayback | null = null;
 
@@ -173,8 +317,9 @@ class SeamlessAudioEngine {
 
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
+        const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine;
         const response = await fetch(url, {
-          cache: attempt === 0 ? 'default' : 'reload',
+          cache: attempt === 0 ? 'default' : isOnline ? 'reload' : 'force-cache',
         });
         if (!response.ok) {
           throw new Error(`Audio fetch failed (${response.status}): ${url}`);
@@ -221,6 +366,28 @@ class SeamlessAudioEngine {
 
   public async preloadUrls(urls: string[]): Promise<void> {
     await Promise.allSettled(urls.map((u) => this.loadAudio(u)));
+  }
+
+  private getEntryAtCurrentRate(url: string, baseEntry: TrimmedBufferEntry): TrimmedBufferEntry {
+    const rate = this.playbackRate;
+    if (Math.abs(rate - 1.0) < 0.005) {
+      return baseEntry;
+    }
+    const cacheKey = `${url}@${rate.toFixed(2)}`;
+    const hit = this.stretchedCache.get(cacheKey);
+    if (hit) {
+      return hit;
+    }
+    const ctx = this.ensureContext();
+    const stretched = timeStretchBufferWSOLA(ctx, baseEntry, rate);
+    if (this.stretchedCache.size >= MAX_STRETCHED_CACHE_ENTRIES) {
+      const oldestKey = this.stretchedCache.keys().next().value;
+      if (oldestKey) {
+        this.stretchedCache.delete(oldestKey);
+      }
+    }
+    this.stretchedCache.set(cacheKey, stretched);
+    return stretched;
   }
 
   /**
@@ -298,9 +465,9 @@ class SeamlessAudioEngine {
     this.stopAll();
     await this.unlock();
 
-    let entry: TrimmedBufferEntry;
+    let rawEntry: TrimmedBufferEntry;
     try {
-      entry = await this.loadAudio(url);
+      rawEntry = await this.loadAudio(url);
     } catch (err) {
       console.error('Single audio load error, using fallback:', err);
       if (fallbackText) {
@@ -324,8 +491,7 @@ class SeamlessAudioEngine {
     };
     this.currentPlayback = playback;
 
-    const rate = this.playbackRate;
-    const scaledDur = entry.effectiveDurationSec / rate;
+    const entry = this.getEntryAtCurrentRate(url, rawEntry);
     const now = ctx.currentTime + 0.015;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0, now);
@@ -334,7 +500,6 @@ class SeamlessAudioEngine {
 
     const src = ctx.createBufferSource();
     src.buffer = entry.buffer;
-    src.playbackRate.value = rate;
     src.connect(gain);
     src.start(now, entry.trimStartSec, entry.effectiveDurationSec);
 
@@ -347,7 +512,7 @@ class SeamlessAudioEngine {
           this.currentPlayback = null;
         }
         resolve();
-      }, Math.ceil((scaledDur + 0.05) * 1000));
+      }, Math.ceil((entry.effectiveDurationSec + 0.05) * 1000));
       playback.timers.push(timerId);
     });
   }
@@ -367,8 +532,10 @@ class SeamlessAudioEngine {
       this.loadAudio(secondUrl),
     ]);
 
-    const firstEntry = firstRes.status === 'fulfilled' ? firstRes.value : null;
-    const secondEntry = secondRes.status === 'fulfilled' ? secondRes.value : null;
+    const firstRaw = firstRes.status === 'fulfilled' ? firstRes.value : null;
+    const secondRaw = secondRes.status === 'fulfilled' ? secondRes.value : null;
+    const firstEntry = firstRaw ? this.getEntryAtCurrentRate(firstUrl, firstRaw) : null;
+    const secondEntry = secondRaw ? this.getEntryAtCurrentRate(secondUrl, secondRaw) : null;
     const gapSec = clampReactionGapSec(rawGapSec);
 
     if (firstRes.status === 'rejected') {
@@ -402,8 +569,6 @@ class SeamlessAudioEngine {
     };
     this.currentPlayback = playback;
 
-    const rate = this.playbackRate;
-
     // Only second clip succeeded
     if (!firstEntry && secondEntry) {
       if (firstFallbackText) {
@@ -415,7 +580,6 @@ class SeamlessAudioEngine {
         if (playback.cancelled) return { totalDurationMs: 0, usedFallback: true };
       }
       const secondDur = secondEntry.effectiveDurationSec;
-      const secondScaledDur = secondDur / rate;
       const tStart = ctx.currentTime + 0.015;
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0, tStart);
@@ -423,13 +587,12 @@ class SeamlessAudioEngine {
       gain.connect(this.masterGain);
       const src = ctx.createBufferSource();
       src.buffer = secondEntry.buffer;
-      src.playbackRate.value = rate;
       src.connect(gain);
       src.start(tStart, secondEntry.trimStartSec, secondDur);
       playback.sources.push(src);
       playback.gains.push(gain);
 
-      const ms = Math.ceil((secondScaledDur + 0.05) * 1000);
+      const ms = Math.ceil((secondDur + 0.05) * 1000);
       await new Promise<void>((resolve) => {
         const id = window.setTimeout(() => {
           if (!playback.cancelled && this.currentPlayback === playback) {
@@ -445,8 +608,7 @@ class SeamlessAudioEngine {
     // First clip succeeded
     const t0 = ctx.currentTime + 0.012;
     const firstDur = firstEntry!.effectiveDurationSec;
-    const firstScaledDur = firstDur / rate;
-    const firstEnd = t0 + firstScaledDur;
+    const firstEnd = t0 + firstDur;
 
     const firstGain = ctx.createGain();
     firstGain.gain.setValueAtTime(0, t0);
@@ -458,7 +620,6 @@ class SeamlessAudioEngine {
 
     const firstSrc = ctx.createBufferSource();
     firstSrc.buffer = firstEntry!.buffer;
-    firstSrc.playbackRate.value = rate;
     firstSrc.connect(firstGain);
     firstSrc.start(t0, firstEntry!.trimStartSec, firstDur);
     playback.sources.push(firstSrc);
@@ -466,7 +627,7 @@ class SeamlessAudioEngine {
 
     // Only first clip succeeded -> play first, wait gapSec, then fallback speech
     if (!secondEntry) {
-      const waitMs = Math.ceil((firstScaledDur + gapSec) * 1000);
+      const waitMs = Math.ceil((firstDur + gapSec) * 1000);
       await new Promise<void>((resolve) => {
         const id = window.setTimeout(resolve, waitMs);
         playback.timers.push(id);
@@ -483,7 +644,6 @@ class SeamlessAudioEngine {
     // Standard path: both clips loaded -> schedule with exact gapSec
     const t1 = firstEnd + gapSec;
     const secondDur = secondEntry.effectiveDurationSec;
-    const secondScaledDur = secondDur / rate;
 
     const secondGain = ctx.createGain();
     secondGain.gain.setValueAtTime(0, t1);
@@ -492,14 +652,13 @@ class SeamlessAudioEngine {
 
     const secondSrc = ctx.createBufferSource();
     secondSrc.buffer = secondEntry.buffer;
-    secondSrc.playbackRate.value = rate;
     secondSrc.connect(secondGain);
     secondSrc.start(t1, secondEntry.trimStartSec, secondDur);
 
     playback.sources.push(secondSrc);
     playback.gains.push(secondGain);
 
-    const totalSec = t1 + secondScaledDur - ctx.currentTime;
+    const totalSec = t1 + secondDur - ctx.currentTime;
     const totalDurationMs = Math.max(200, Math.ceil(totalSec * 1000));
 
     await new Promise<void>((resolve) => {

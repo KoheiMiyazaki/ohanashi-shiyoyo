@@ -17,7 +17,7 @@ export default defineConfig(() => {
           id: './',
           name: 'おはなししようよ！',
           short_name: 'おはなし',
-          description: '1歳〜3歳児向けの完全オフライン対応・対話型知育PWAアプリ',
+          description: '1歳〜3歳児向けの対話型知育アプリ',
           theme_color: '#F7FAF6',
           background_color: '#F7FAF6',
           display: 'standalone',
@@ -46,12 +46,71 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'ohanashi-shiyouyo-v4',
+          cacheId: 'ohanashi-shiyouyo-v5',
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,mp3,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
+          navigateFallback: 'index.html',
+          runtimeCaching: [
+            {
+              urlPattern: /\/audio\/.*\.mp3$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'ohanashi-audio-cache',
+                expiration: {
+                  maxEntries: 450,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\/assets\/.*\.(?:jpg|jpeg|png|webp|svg)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'ohanashi-image-cache',
+                expiration: {
+                  maxEntries: 30,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'google-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'gstatic-fonts-cache',
+                expiration: {
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
         },
         devOptions: {
           enabled: true,
